@@ -1,0 +1,2949 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KidsVocab Explorer - 120 Kosakata Bahasa Inggris Bergambar</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fredoka: ['Fredoka', 'cursive', 'sans-serif'],
+            nunito: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            skyBg: '#E0F4FF',
+            sunYellow: '#FFD93D',
+            mintGreen: '#6BCB77',
+            coralOrange: '#FF6B6B',
+            softPurple: '#9B72CF',
+            oceanBlue: '#4D96FF',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #E6F6FF;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 217, 61, 0.25) 0%, transparent 25%),
+        radial-gradient(circle at 88% 15%, rgba(107, 203, 119, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 85% 85%, rgba(155, 114, 207, 0.2) 0%, transparent 30%),
+        radial-gradient(circle at 15% 80%, rgba(255, 107, 107, 0.18) 0%, transparent 25%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Tombol membal 3D ramah anak */
+    .btn-bounce {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    }
+    .btn-bounce:hover {
+      transform: translateY(-2px);
+    }
+    .btn-bounce:active {
+      transform: translateY(3px) scale(0.97);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+      70% { transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeWrong 0.4s ease-in-out;
+    }
+
+    @keyframes soundWave {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+    .wave-bar {
+      animation: soundWave 0.55s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.12s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.24s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.15s; }
+
+    ::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93C5FD;
+      border-radius: 99px;
+    }
+
+    /* Kartu Memori 3D Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body id="app-body" class="text-slate-800 flex flex-col transition-colors duration-300">
+
+  <!-- Canvas Konfeti Perayaan -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Toast Notifikasi Ramah Anak -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-md"></div>
+
+  <!-- HEADER UTAMA -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b-4 border-sky-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Logo & Judul -->
+      <button type="button" data-action="switchMode" data-arg="home" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div id="header-logo-box" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sunYellow to-amber-400 border-b-4 border-amber-500 flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform shrink-0 text-2xl sm:text-3xl">
+          ⭐
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="header-app-title" class="text-lg sm:text-2xl font-bold text-oceanBlue tracking-tight leading-none">
+              KidsVocab <span class="text-coralOrange">Explorer</span>
+            </h1>
+            <span id="header-kid-greeting" class="hidden px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[11px] font-extrabold">
+              👋 Halo!
+            </span>
+          </div>
+          <p id="header-app-subtitle" class="text-xs font-extrabold text-slate-500 hidden sm:block mt-0.5">120 Kosakata Bahasa Inggris Bergambar!</p>
+        </div>
+      </button>
+
+      <!-- Kontrol Progres, Bintang, Stiker & Audio -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Tombol Menu Utama (Muncul saat berada di dalam mode belajar/game) -->
+        <button type="button" id="header-home-btn" data-action="switchMode" data-arg="home" class="hidden btn-bounce items-center gap-1.5 bg-oceanBlue hover:bg-blue-500 text-white border-b-4 border-blue-700 px-3 py-2 sm:px-3.5 sm:py-2 rounded-2xl font-display font-bold text-xs sm:text-sm shadow-sm">
+          <span>🏠</span>
+          <span class="hidden sm:inline">Menu Utama</span>
+        </button>
+
+        <!-- Indikator Kata Dipelajari -->
+        <div title="Jumlah kosakata yang sudah dipelajari" class="hidden md:flex items-center gap-1.5 bg-emerald-50 border-2 border-emerald-300 px-3 py-1.5 rounded-2xl">
+          <span class="text-base">📚</span>
+          <span id="learned-count-pill" class="font-display font-bold text-sm text-emerald-700">0/120 Kata</span>
+        </div>
+
+        <!-- Counter Bintang -->
+        <button type="button" data-action="openStickerModal" title="Lihat Koleksi Stiker" class="btn-bounce flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 border-2 border-b-4 border-amber-400 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl shadow-sm">
+          <span class="text-lg sm:text-xl leading-none">⭐</span>
+          <span id="star-count" class="font-display font-bold text-base sm:text-xl text-amber-700">0</span>
+        </button>
+
+        <!-- Tombol Album Stiker -->
+        <button type="button" data-action="openStickerModal" class="btn-bounce flex items-center gap-1.5 bg-softPurple hover:bg-purple-500 text-white border-b-4 border-purple-800 px-3 py-2 sm:px-3.5 sm:py-2 rounded-2xl font-display font-semibold text-xs sm:text-base shadow-sm">
+          <span>🏆</span>
+          <span class="hidden sm:inline">Stiker</span>
+          <span id="badge-count-pill" class="bg-white/25 px-2 py-0.5 rounded-full text-xs font-extrabold">0/12</span>
+        </button>
+
+        <!-- Tombol Mute / Unmute -->
+        <button type="button" id="mute-btn" data-action="toggleMute" title="Matikan/Nyalakan Efek Suara" class="btn-bounce w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sky-100 hover:bg-sky-200 border-2 border-b-4 border-sky-300 flex items-center justify-center text-lg sm:text-xl shadow-sm">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col">
+
+    <!-- BAR KEMBALI KE MENU UTAMA (MUNCUL SAAT DI HALAMAN FITUR) -->
+    <div id="subpage-back-bar" class="hidden mb-3.5 flex items-center justify-between gap-2">
+      <button type="button" data-action="switchMode" data-arg="home" class="btn-bounce inline-flex items-center gap-2 bg-white hover:bg-sky-50 text-slate-700 border-2 border-b-4 border-sky-300 px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base shadow-sm">
+        <span>⬅️</span>
+        <span>🏠 Kembali ke Menu Utama</span>
+      </button>
+      <span id="subpage-mode-badge" class="px-3.5 py-1.5 rounded-2xl bg-white/90 border-2 border-sky-200 font-display font-bold text-xs sm:text-sm text-oceanBlue shadow-sm">
+        🃏 Kartu Pintar
+      </span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN UTAMA: MENU KOTAK-KOTAK INTERAKTIF                 -->
+    <!-- ========================================================= -->
+    <section id="view-home" class="flex-1 flex flex-col justify-center animate-pop">
+      <!-- Banner Sapaan & Ringkasan Progres -->
+      <div class="bg-white/95 rounded-3xl border-4 border-sky-200 shadow-lg p-4 sm:p-6 mb-5 sm:mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-center md:text-left">
+          <h2 id="home-greeting-title" class="font-display font-bold text-2xl sm:text-3xl text-slate-800">
+            Halo, Penjelajah Cilik! 👋
+          </h2>
+          <p class="text-sm sm:text-base font-bold text-slate-500 mt-0.5">
+            Pilih kotak kegiatan belajar atau permainan seru di bawah ini!
+          </p>
+        </div>
+
+        <!-- Bar Progres Belajar -->
+        <div class="w-full md:w-80 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
+            <span class="text-emerald-700">📚 Progres Kosakata</span>
+            <span id="home-learned-text" class="text-slate-700">0 / 120 Kata</span>
+          </div>
+          <div class="w-full h-3 bg-sky-200/80 rounded-full overflow-hidden">
+            <div id="home-learned-bar" class="h-full bg-gradient-to-r from-mintGreen to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-500 mt-1.5">
+            <span id="home-star-text">⭐ 0 Bintang</span>
+            <span id="home-sticker-text">🏆 0 / 12 Stiker</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid 6 Kotak Menu Utama -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5">
+        <!-- KOTAK 1: KARTU PINTAR -->
+        <button type="button" data-action="switchMode" data-arg="flashcards" class="btn-bounce group relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-400 to-oceanBlue border-4 border-b-8 border-blue-700 p-4 sm:p-6 text-white text-center flex flex-col items-center justify-between min-h-[175px] sm:min-h-[215px] shadow-xl">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/15 pointer-events-none"></div>
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center text-4xl sm:text-5xl shadow-inner group-hover:scale-110 transition-transform">
+            🃏
+          </div>
+          <div class="my-2">
+            <h3 class="font-display font-bold text-lg sm:text-2xl leading-tight">Kartu Pintar</h3>
+            <p class="text-xs sm:text-sm font-bold text-sky-100 mt-1">120 kata bergambar & suara</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white text-oceanBlue font-extrabold text-[11px] sm:text-xs shadow-sm">
+            Belajar Kata ➜
+          </span>
+        </button>
+
+        <!-- KOTAK 2: TEBAK GAMBAR -->
+        <button type="button" data-action="switchMode" data-arg="quiz" class="btn-bounce group relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 border-4 border-b-8 border-orange-700 p-4 sm:p-6 text-white text-center flex flex-col items-center justify-between min-h-[175px] sm:min-h-[215px] shadow-xl">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/15 pointer-events-none"></div>
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center text-4xl sm:text-5xl shadow-inner group-hover:scale-110 transition-transform">
+            🎯
+          </div>
+          <div class="my-2">
+            <h3 class="font-display font-bold text-lg sm:text-2xl leading-tight">Tebak Gambar</h3>
+            <p class="text-xs sm:text-sm font-bold text-amber-100 mt-1">Dengar kata & pilih gambarnya</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white text-orange-600 font-extrabold text-[11px] sm:text-xs shadow-sm">
+            Main Kuis ➜
+          </span>
+        </button>
+
+        <!-- KOTAK 3: SUSUN HURUF -->
+        <button type="button" data-action="switchMode" data-arg="spelling" class="btn-bounce group relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-400 to-mintGreen border-4 border-b-8 border-emerald-700 p-4 sm:p-6 text-white text-center flex flex-col items-center justify-between min-h-[175px] sm:min-h-[215px] shadow-xl">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/15 pointer-events-none"></div>
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center text-4xl sm:text-5xl shadow-inner group-hover:scale-110 transition-transform">
+            🔤
+          </div>
+          <div class="my-2">
+            <h3 class="font-display font-bold text-lg sm:text-2xl leading-tight">Susun Huruf</h3>
+            <p class="text-xs sm:text-sm font-bold text-emerald-100 mt-1">Rangkai huruf jadi kata Inggris</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white text-emerald-700 font-extrabold text-[11px] sm:text-xs shadow-sm">
+            Eja Kata ➜
+          </span>
+        </button>
+
+        <!-- KOTAK 4: COCOKKAN KARTU -->
+        <button type="button" data-action="switchMode" data-arg="memory" class="btn-bounce group relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-400 to-coralOrange border-4 border-b-8 border-rose-700 p-4 sm:p-6 text-white text-center flex flex-col items-center justify-between min-h-[175px] sm:min-h-[215px] shadow-xl">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/15 pointer-events-none"></div>
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center text-4xl sm:text-5xl shadow-inner group-hover:scale-110 transition-transform">
+            🧩
+          </div>
+          <div class="my-2">
+            <h3 class="font-display font-bold text-lg sm:text-2xl leading-tight">Cocokkan Kartu</h3>
+            <p class="text-xs sm:text-sm font-bold text-rose-100 mt-1">Temukan pasangan gambar & kata</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white text-rose-600 font-extrabold text-[11px] sm:text-xs shadow-sm">
+            Main Memori ➜
+          </span>
+        </button>
+
+        <!-- KOTAK 5: ALBUM STIKER -->
+        <button type="button" data-action="openStickerModal" class="btn-bounce group relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-400 to-softPurple border-4 border-b-8 border-purple-800 p-4 sm:p-6 text-white text-center flex flex-col items-center justify-between min-h-[175px] sm:min-h-[215px] shadow-xl">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/15 pointer-events-none"></div>
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center text-4xl sm:text-5xl shadow-inner group-hover:scale-110 transition-transform">
+            🏆
+          </div>
+          <div class="my-2">
+            <h3 class="font-display font-bold text-lg sm:text-2xl leading-tight">Album Stiker</h3>
+            <p class="text-xs sm:text-sm font-bold text-purple-100 mt-1">Koleksi 12 piala & stiker lucu</p>
+          </div>
+          <span id="home-sticker-pill" class="px-3 py-1 rounded-full bg-white text-purple-700 font-extrabold text-[11px] sm:text-xs shadow-sm">
+            0 / 12 Terbuka
+          </span>
+        </button>
+
+        <!-- KOTAK 6: PENGATURAN -->
+        <button type="button" data-action="switchMode" data-arg="settings" class="btn-bounce group relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-600 to-slate-800 border-4 border-b-8 border-slate-950 p-4 sm:p-6 text-white text-center flex flex-col items-center justify-between min-h-[175px] sm:min-h-[215px] shadow-xl">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/10 pointer-events-none"></div>
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 backdrop-blur-sm border-2 border-white/30 flex items-center justify-center text-4xl sm:text-5xl shadow-inner group-hover:rotate-45 transition-transform">
+            ⚙️
+          </div>
+          <div class="my-2">
+            <h3 class="font-display font-bold text-lg sm:text-2xl leading-tight">Pengaturan</h3>
+            <p class="text-xs sm:text-sm font-bold text-slate-300 mt-1">Nama aplikasi, profil anak & suara</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white text-slate-800 font-extrabold text-[11px] sm:text-xs shadow-sm">
+            Atur Aplikasi ➜
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- FILTER 10 KATEGORI + SEMUA (120) -->
+    <section id="category-bar-section" class="hidden mb-4">
+      <div id="category-bar" class="flex items-center gap-2 overflow-x-auto pb-2 pt-1 px-1">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: KARTU PINTAR (FLASHCARDS & EXPLORER)              -->
+    <!-- ========================================================= -->
+    <section id="view-flashcards" class="hidden flex-1 flex flex-col">
+      <!-- Bilah Pencarian & Indikator Progres Mobile -->
+      <div class="bg-white/95 rounded-3xl border-4 border-sky-200 p-3 sm:p-4 mb-4 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg">🔎</span>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari kata bahasa Inggris atau Indonesia..."
+            class="w-full pl-11 pr-10 py-2.5 rounded-2xl bg-sky-50 border-2 border-sky-200 focus:border-oceanBlue focus:outline-none font-bold text-sm sm:text-base text-slate-700"
+          />
+          <button
+            type="button"
+            id="clear-search-btn"
+            data-action="clearSearch"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-extrabold flex items-center justify-center"
+            title="Hapus Pencarian"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <span id="learned-count-mobile" class="md:hidden px-3 py-2 rounded-2xl bg-emerald-50 border-2 border-emerald-200 font-display font-bold text-xs text-emerald-700">
+            📚 0/120 Dipelajari
+          </span>
+          <button
+            type="button"
+            data-action="shuffleFlashcard"
+            class="btn-bounce flex items-center gap-1.5 bg-sunYellow hover:bg-amber-300 text-slate-900 border-b-4 border-amber-500 px-4 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm shadow-sm"
+          >
+            <span>🎲</span>
+            <span>Acak Kartu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu Pintar Utama (Featured Card) -->
+      <div id="fc-featured-card" class="bg-white rounded-3xl border-4 border-sky-200 shadow-xl p-5 sm:p-8 mb-6 animate-pop">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- Kolom Kiri: Ilustrasi SVG -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div
+              data-action="speakCurrentWord"
+              data-arg="normal"
+              class="btn-bounce cursor-pointer w-52 h-52 sm:w-64 sm:h-64 rounded-3xl bg-gradient-to-b from-sky-50 to-blue-100/70 border-4 border-dashed border-sky-300 p-5 flex items-center justify-center shadow-inner relative"
+              title="Ketuk gambar untuk mendengarkan kata"
+            >
+              <div id="fc-svg-container" class="w-full h-full flex items-center justify-center animate-float"></div>
+              <span id="fc-learned-badge" class="hidden absolute top-3 right-3 px-2.5 py-1 rounded-full bg-emerald-500 text-white text-xs font-extrabold shadow-sm">
+                ✓ Sudah Dipelajari
+              </span>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Kata, Fonetik, Arti & Tombol Audio -->
+          <div class="md:col-span-7 text-center md:text-left flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
+                <span id="fc-category-badge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-extrabold text-xs sm:text-sm">
+                  🦁 Animals
+                </span>
+
+                <!-- Indikator Gelombang Suara -->
+                <span id="speaking-indicator" class="hidden items-center gap-1 px-3 py-1 rounded-full bg-sky-100 text-oceanBlue font-extrabold text-xs">
+                  <span class="flex items-end gap-0.5 h-4">
+                    <span class="wave-bar w-1 bg-oceanBlue rounded-full"></span>
+                    <span class="wave-bar w-1 bg-oceanBlue rounded-full"></span>
+                    <span class="wave-bar w-1 bg-oceanBlue rounded-full"></span>
+                    <span class="wave-bar w-1 bg-oceanBlue rounded-full"></span>
+                  </span>
+                  <span>Berbicara...</span>
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-baseline justify-center md:justify-start gap-3 mb-1">
+                <h2 id="fc-word-en" class="font-display font-bold text-4xl sm:text-6xl text-slate-800 tracking-tight">
+                  Cat
+                </h2>
+                <span id="fc-phonetic" class="text-lg sm:text-2xl font-extrabold text-oceanBlue">
+                  /kat/
+                </span>
+              </div>
+
+              <p id="fc-word-id" class="inline-block px-4 py-1 rounded-2xl bg-emerald-100 text-emerald-800 font-display font-bold text-xl sm:text-2xl mb-4">
+                Kucing
+              </p>
+
+              <!-- Tombol Pengucapan Audio -->
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 mb-4">
+                <button
+                  type="button"
+                  data-action="speakCurrentWord"
+                  data-arg="normal"
+                  class="btn-bounce flex items-center gap-2 bg-oceanBlue hover:bg-blue-500 text-white border-b-4 border-blue-700 px-5 py-3 rounded-2xl font-display font-bold text-base sm:text-lg shadow-md"
+                >
+                  <span class="text-xl">🔊</span>
+                  <span>Dengar Kata</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-action="speakCurrentWord"
+                  data-arg="slow"
+                  class="btn-bounce flex items-center gap-2 bg-sunYellow hover:bg-amber-300 text-slate-900 border-b-4 border-amber-500 px-4 py-3 rounded-2xl font-display font-bold text-base sm:text-lg shadow-md"
+                >
+                  <span class="text-xl">🐌</span>
+                  <span>Mode Siput</span>
+                </button>
+              </div>
+
+              <!-- Kotak Contoh Kalimat -->
+              <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 sm:p-4 mb-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="text-center sm:text-left">
+                  <p id="fc-sentence-en" class="font-bold text-slate-800 text-sm sm:text-base">
+                    "The cute cat drinks milk."
+                  </p>
+                  <p id="fc-sentence-id" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">
+                    (Kucing lucu itu minum susu.)
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  data-action="speakCurrentSentence"
+                  class="btn-bounce shrink-0 flex items-center gap-1.5 bg-mintGreen hover:bg-emerald-500 text-white border-b-4 border-emerald-700 px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm shadow-sm"
+                >
+                  <span>🗣️</span>
+                  <span>Baca Kalimat</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Navigasi Sebelumnya & Berikutnya -->
+            <div class="flex items-center justify-between gap-2 pt-2 border-t-2 border-slate-100">
+              <button type="button" data-action="prevFlashcard" class="btn-bounce flex items-center gap-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 border-b-4 border-slate-400 px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base shadow-sm">
+                <span>⬅️</span>
+                <span>Sebelumnya</span>
+              </button>
+
+              <span id="fc-counter" class="font-display font-bold text-slate-600 text-sm sm:text-base">
+                1 / 120
+              </span>
+
+              <button type="button" data-action="nextFlashcard" class="btn-bounce flex items-center gap-1.5 bg-coralOrange hover:bg-rose-500 text-white border-b-4 border-rose-700 px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base shadow-sm">
+                <span>Berikutnya</span>
+                <span>➡️</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pesan Kosong Jika Pencarian Tidak Ditemukan -->
+      <div id="fc-empty-state" class="hidden bg-white rounded-3xl border-4 border-dashed border-sky-200 p-8 text-center my-4">
+        <span class="text-5xl block mb-2">🔎</span>
+        <h3 class="font-display font-bold text-xl text-slate-700 mb-1">Kata tidak ditemukan</h3>
+        <p class="text-sm font-bold text-slate-500 mb-4">Coba cari kata lain atau hapus kata kunci pencarian.</p>
+        <button type="button" data-action="clearSearch" class="btn-bounce bg-oceanBlue text-white border-b-4 border-blue-700 px-5 py-2 rounded-2xl font-display font-bold text-sm">
+          Tampilkan Semua Kata
+        </button>
+      </div>
+
+      <!-- Grid Daftar Semua Kartu dalam Kategori / Hasil Pencarian -->
+      <div id="fc-grid-header" class="mb-2.5 flex items-center justify-between">
+        <h3 id="fc-grid-title" class="font-display font-bold text-lg sm:text-xl text-slate-700">Daftar Kosakata (120 Kata):</h3>
+        <span class="text-xs sm:text-sm font-bold text-slate-500">Ketuk kartu untuk mendengarkan!</span>
+      </div>
+      <div id="fc-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3 sm:gap-4">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: TEBAK GAMBAR (PICTURE QUIZ)                       -->
+    <!-- ========================================================= -->
+    <section id="view-quiz" class="hidden flex-1 flex flex-col items-center">
+      <div class="w-full max-w-3xl bg-white rounded-3xl border-4 border-amber-200 shadow-xl p-5 sm:p-8 text-center">
+        <!-- Bar Skor & Streak -->
+        <div class="flex items-center justify-between mb-5 bg-amber-50 border-2 border-amber-200 rounded-2xl px-4 py-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🔥</span>
+            <div class="text-left">
+              <p class="text-xs font-extrabold text-amber-700 uppercase">Beruntun</p>
+              <p id="quiz-streak" class="font-display font-bold text-lg text-slate-800 leading-none">0x</p>
+            </div>
+          </div>
+
+          <div class="font-display font-bold text-base sm:text-lg text-amber-800">
+            Soal <span id="quiz-q-num">1</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="text-right">
+              <p class="text-xs font-extrabold text-emerald-700 uppercase">Benar</p>
+              <p id="quiz-score" class="font-display font-bold text-lg text-emerald-600 leading-none">0</p>
+            </div>
+            <span class="text-2xl">✅</span>
+          </div>
+        </div>
+
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mb-2">
+          Dengarkan & Pilih Gambarnya!
+        </h2>
+        <p class="text-slate-500 font-bold text-sm sm:text-base mb-5">
+          Klik tombol speaker untuk mendengar kata bahasa Inggrisnya.
+        </p>
+
+        <!-- Tombol Putar Audio Soal -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-7">
+          <button type="button" data-action="playQuizAudio" data-arg="normal" class="btn-bounce flex items-center gap-2.5 bg-oceanBlue hover:bg-blue-500 text-white border-b-4 border-blue-700 px-6 py-3.5 rounded-2xl font-display font-bold text-lg sm:text-xl shadow-md">
+            <span class="text-2xl">🔊</span>
+            <span>Dengarkan Kata</span>
+          </button>
+
+          <button type="button" data-action="playQuizAudio" data-arg="slow" class="btn-bounce flex items-center gap-2 bg-sunYellow hover:bg-amber-300 text-slate-900 border-b-4 border-amber-500 px-4 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg shadow-md">
+            <span class="text-xl">🐌</span>
+            <span>Mode Siput</span>
+          </button>
+        </div>
+
+        <!-- 4 Pilihan Gambar -->
+        <div id="quiz-options" class="grid grid-cols-2 gap-3.5 sm:gap-5 max-w-xl mx-auto">
+          <!-- 4 Kartu Pilihan diisi JS -->
+        </div>
+
+        <!-- Umpan Balik Jawaban -->
+        <div id="quiz-feedback" class="mt-6 min-h-[3.5rem] flex items-center justify-center"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 3: SUSUN HURUF (SPELLING BUILDER)                    -->
+    <!-- ========================================================= -->
+    <section id="view-spelling" class="hidden flex-1 flex flex-col items-center">
+      <div class="w-full max-w-3xl bg-white rounded-3xl border-4 border-emerald-200 shadow-xl p-5 sm:p-8 text-center">
+        <div class="flex items-center justify-between mb-4">
+          <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs sm:text-sm">
+            🔤 Susun Huruf Bahasa Inggris
+          </span>
+          <button type="button" data-action="giveSpellingHint" class="btn-bounce flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-800 border-2 border-b-4 border-amber-300 px-3.5 py-1.5 rounded-xl font-display font-bold text-sm">
+            <span>💡</span>
+            <span>Bantuan Huruf</span>
+          </button>
+        </div>
+
+        <!-- Gambar & Petunjuk Arti -->
+        <div class="flex flex-col items-center mb-5">
+          <div data-action="speakSpellingWord" data-arg="normal" class="btn-bounce cursor-pointer w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-emerald-50 border-4 border-dashed border-emerald-300 p-4 flex items-center justify-center mb-3 shadow-inner">
+            <div id="spell-svg" class="w-full h-full flex items-center justify-center"></div>
+          </div>
+
+          <div class="flex items-center gap-2.5 mb-1">
+            <span id="spell-meaning" class="px-4 py-1 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-lg sm:text-xl">
+              Kucing
+            </span>
+            <button type="button" data-action="speakSpellingWord" data-arg="normal" class="btn-bounce w-10 h-10 rounded-xl bg-oceanBlue text-white border-b-4 border-blue-700 flex items-center justify-center text-lg shadow-sm" title="Dengar Kata">
+              🔊
+            </button>
+            <button type="button" data-action="speakSpellingWord" data-arg="slow" class="btn-bounce w-10 h-10 rounded-xl bg-sunYellow text-slate-900 border-b-4 border-amber-500 flex items-center justify-center text-lg shadow-sm" title="Mode Siput">
+              🐌
+            </button>
+          </div>
+          <p id="spell-word-hint-info" class="text-xs font-bold text-slate-400"></p>
+        </div>
+
+        <!-- Kotak Jawaban Huruf -->
+        <div id="spell-slots" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 mb-6 min-h-[3.75rem]">
+          <!-- Slot huruf diisi JS -->
+        </div>
+
+        <!-- Ubin Huruf Acak -->
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 mb-4">
+          <p class="text-xs font-extrabold text-slate-400 uppercase mb-3">Ketuk huruf di bawah untuk menyusun kata:</p>
+          <div id="spell-letters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+            <!-- Ubin huruf diisi JS -->
+          </div>
+        </div>
+
+        <!-- Tombol Reset Susunan & Lewati -->
+        <div class="flex items-center justify-center gap-3 mt-2">
+          <button type="button" data-action="clearSpellingInput" class="btn-bounce flex items-center gap-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 border-b-4 border-slate-400 px-4 py-2 rounded-xl font-display font-bold text-sm">
+            <span>🔄</span>
+            <span>Ulangi Huruf</span>
+          </button>
+          <button type="button" data-action="nextSpellingWord" class="btn-bounce flex items-center gap-1.5 bg-softPurple hover:bg-purple-500 text-white border-b-4 border-purple-800 px-4 py-2 rounded-xl font-display font-bold text-sm">
+            <span>⏭️</span>
+            <span>Kata Lain</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 4: COCOKKAN KARTU (MEMORY MATCH)                     -->
+    <!-- ========================================================= -->
+    <section id="view-memory" class="hidden flex-1 flex flex-col items-center">
+      <div class="w-full max-w-4xl bg-white rounded-3xl border-4 border-rose-200 shadow-xl p-4 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+              🧩 Cocokkan Gambar & Kata
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-slate-500">
+              Temukan pasangan gambar dan kata bahasa Inggrisnya!
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div class="bg-sky-50 border-2 border-sky-200 px-3 py-1.5 rounded-2xl text-center">
+              <span class="text-xs font-extrabold text-sky-600 block">Langkah</span>
+              <span id="mem-moves" class="font-display font-bold text-lg text-sky-800">0</span>
+            </div>
+
+            <div class="bg-rose-50 border-2 border-rose-200 px-3 py-1.5 rounded-2xl text-center">
+              <span class="text-xs font-extrabold text-rose-500 block">Cocok</span>
+              <span id="mem-matches" class="font-display font-bold text-lg text-rose-700">0 / 6</span>
+            </div>
+
+            <button type="button" data-action="initMemoryGame" class="btn-bounce bg-coralOrange hover:bg-rose-500 text-white border-b-4 border-rose-700 px-3.5 sm:px-4 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base shadow-sm">
+              🔄 Acak Ulang
+            </button>
+          </div>
+        </div>
+
+        <!-- Papan Kartu -->
+        <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 sm:gap-4">
+          <!-- Kartu Memory diisi JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 5: PENGATURAN APLIKASI & BELAJAR (SETTINGS)          -->
+    <!-- ========================================================= -->
+    <section id="view-settings" class="hidden flex-1 flex flex-col items-center">
+      <div class="w-full max-w-4xl space-y-5">
+        <!-- Header Halaman Pengaturan -->
+        <div class="bg-white rounded-3xl border-4 border-sky-200 shadow-lg p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 border-2 border-slate-300 flex items-center justify-center text-2xl shrink-0">
+              ⚙️
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">Pengaturan Aplikasi</h2>
+              <p class="text-xs sm:text-sm font-bold text-slate-500">Sesuaikan nama aplikasi, profil anak, suara pengucapan, dan tampilan belajar.</p>
+            </div>
+          </div>
+
+          <button type="button" data-action="saveSettingsFromForm" class="btn-bounce w-full sm:w-auto flex items-center justify-center gap-2 bg-mintGreen hover:bg-emerald-500 text-white border-b-4 border-emerald-700 px-5 py-3 rounded-2xl font-display font-bold text-base shadow-md">
+            <span>💾</span>
+            <span>Simpan Pengaturan</span>
+          </button>
+        </div>
+
+        <!-- Grid 2 Kolom Pengaturan -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- KARTU 1: IDENTITAS APLIKASI & PROFIL ANAK -->
+          <div class="bg-white rounded-3xl border-4 border-amber-200 shadow-lg p-5 sm:p-6 space-y-4">
+            <div class="flex items-center gap-2 border-b-2 border-amber-100 pb-3">
+              <span class="text-2xl">🏷️</span>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800">Nama Aplikasi & Profil Anak</h3>
+            </div>
+
+            <div>
+              <label for="set-app-name" class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">Nama Aplikasi</label>
+              <input id="set-app-name" type="text" maxlength="32" placeholder="KidsVocab Explorer" class="w-full px-4 py-2.5 rounded-2xl bg-amber-50/60 border-2 border-amber-200 focus:border-oceanBlue focus:outline-none font-bold text-slate-800" />
+            </div>
+
+            <div>
+              <label for="set-app-subtitle" class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">Subjudul / Slogan Aplikasi</label>
+              <input id="set-app-subtitle" type="text" maxlength="55" placeholder="120 Kosakata Bahasa Inggris Bergambar!" class="w-full px-4 py-2.5 rounded-2xl bg-amber-50/60 border-2 border-amber-200 focus:border-oceanBlue focus:outline-none font-bold text-slate-800" />
+            </div>
+
+            <div>
+              <label for="set-kid-name" class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">Nama Panggilan Anak (Opsional)</label>
+              <input id="set-kid-name" type="text" maxlength="20" placeholder="Contoh: Aisyah, Budi, Leo..." class="w-full px-4 py-2.5 rounded-2xl bg-amber-50/60 border-2 border-amber-200 focus:border-oceanBlue focus:outline-none font-bold text-slate-800" />
+              <p class="text-[11px] font-bold text-slate-400 mt-1">Ditampilkan di header & ucapan selamat saat mendapat bintang.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">Pilih Maskot Logo Aplikasi</label>
+              <div id="set-mascot-options" class="grid grid-cols-5 gap-2">
+                <!-- Diisi oleh JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- KARTU 2: SUARA & PENGUCAPAN -->
+          <div class="bg-white rounded-3xl border-4 border-sky-200 shadow-lg p-5 sm:p-6 space-y-4">
+            <div class="flex items-center gap-2 border-b-2 border-sky-100 pb-3">
+              <span class="text-2xl">🔊</span>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800">Suara & Pengucapan</h3>
+            </div>
+
+            <div class="flex items-center justify-between bg-sky-50/70 p-3.5 rounded-2xl border border-sky-200">
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-slate-800">Efek Suara Permainan</p>
+                <p class="text-xs font-bold text-slate-500">Suara klik, jawaban benar, dan fanfare</p>
+              </div>
+              <input id="set-sfx-toggle" type="checkbox" class="w-6 h-6 accent-oceanBlue rounded cursor-pointer" />
+            </div>
+
+            <div class="flex items-center justify-between bg-sky-50/70 p-3.5 rounded-2xl border border-sky-200">
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-slate-800">Otomatis Ucapkan Kata</p>
+                <p class="text-xs font-bold text-slate-500">Baca kata otomatis saat ganti kartu pintar</p>
+              </div>
+              <input id="set-autospeak-toggle" type="checkbox" class="w-6 h-6 accent-oceanBlue rounded cursor-pointer" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">Kecepatan Bicara Normal</label>
+              <div id="set-rate-options" class="grid grid-cols-3 gap-2">
+                <!-- Diisi oleh JS -->
+              </div>
+            </div>
+
+            <div>
+              <label for="set-voice-select" class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">Pilihan Suara Bahasa Inggris</label>
+              <div class="flex gap-2">
+                <select id="set-voice-select" class="flex-1 px-3 py-2.5 rounded-2xl bg-sky-50/70 border-2 border-sky-200 focus:border-oceanBlue focus:outline-none font-bold text-xs sm:text-sm text-slate-700">
+                  <option value="">Otomatis (Suara Terbaik)</option>
+                </select>
+                <button type="button" data-action="testSettingsVoice" class="btn-bounce shrink-0 bg-oceanBlue hover:bg-blue-500 text-white border-b-4 border-blue-700 px-3.5 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm">
+                  🔊 Tes
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KARTU 3: TAMPILAN & TINGKAT KESULITAN -->
+          <div class="bg-white rounded-3xl border-4 border-purple-200 shadow-lg p-5 sm:p-6 space-y-4">
+            <div class="flex items-center gap-2 border-b-2 border-purple-100 pb-3">
+              <span class="text-2xl">🎨</span>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800">Tampilan & Mode Belajar</h3>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">Tema Warna Latar</label>
+              <div id="set-theme-options" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <!-- Diisi oleh JS -->
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-purple-50/60 p-3.5 rounded-2xl border border-purple-200">
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-slate-800">Tampilkan Cara Baca Fonetik</p>
+                <p class="text-xs font-bold text-slate-500">Contoh: /kat/ pada kartu pintar</p>
+              </div>
+              <input id="set-phonetic-toggle" type="checkbox" class="w-6 h-6 accent-softPurple rounded cursor-pointer" />
+            </div>
+
+            <div class="flex items-center justify-between bg-purple-50/60 p-3.5 rounded-2xl border border-purple-200">
+              <div>
+                <p class="font-display font-bold text-sm sm:text-base text-slate-800">Petunjuk Arti di Tebak Gambar</p>
+                <p class="text-xs font-bold text-slate-500">Tampilkan arti Indonesia di bawah gambar kuis</p>
+              </div>
+              <input id="set-quiz-hint-toggle" type="checkbox" class="w-6 h-6 accent-softPurple rounded cursor-pointer" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">Jumlah Kartu di Game Cocokkan</label>
+              <div id="set-memory-options" class="grid grid-cols-3 gap-2">
+                <!-- Diisi oleh JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- KARTU 4: STATISTIK & MANAJEMEN DATA -->
+          <div class="bg-white rounded-3xl border-4 border-emerald-200 shadow-lg p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex items-center gap-2 border-b-2 border-emerald-100 pb-3">
+                <span class="text-2xl">📊</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800">Ringkasan Progres & Data</h3>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                  <span class="text-2xl block">⭐</span>
+                  <p id="set-stat-stars" class="font-display font-bold text-xl text-amber-700">0</p>
+                  <p class="text-[11px] font-extrabold text-slate-500">Bintang</p>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                  <span class="text-2xl block">📚</span>
+                  <p id="set-stat-learned" class="font-display font-bold text-xl text-emerald-700">0/120</p>
+                  <p class="text-[11px] font-extrabold text-slate-500">Kata</p>
+                </div>
+                <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3">
+                  <span class="text-2xl block">🏆</span>
+                  <p id="set-stat-stickers" class="font-display font-bold text-xl text-purple-700">0/12</p>
+                  <p class="text-[11px] font-extrabold text-slate-500">Stiker</p>
+                </div>
+              </div>
+
+              <p class="text-xs font-bold text-slate-500 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                💡 Semua pengaturan dan progres belajar tersimpan otomatis di perangkat ini.
+              </p>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              <button type="button" data-action="saveSettingsFromForm" class="btn-bounce w-full flex items-center justify-center gap-2 bg-oceanBlue hover:bg-blue-500 text-white border-b-4 border-blue-700 py-3 rounded-2xl font-display font-bold text-base shadow-sm">
+                <span>💾</span>
+                <span>Simpan Semua Pengaturan</span>
+              </button>
+
+              <button type="button" data-action="resetSettingsToDefault" class="btn-bounce w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border-b-4 border-slate-300 py-2.5 rounded-2xl font-display font-bold text-sm">
+                <span>↩️</span>
+                <span>Kembalikan Pengaturan Default</span>
+              </button>
+
+              <div id="settings-reset-progress-area" class="text-center pt-1">
+                <button type="button" data-action="askSettingsResetProgress" class="text-xs font-extrabold text-rose-500 hover:text-rose-700 underline">
+                  Reset Bintang & Progres Belajar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL KOLEKSI STIKER & PIALA (12 STIKER) -->
+  <div id="sticker-modal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white w-full max-w-3xl rounded-3xl border-4 border-sunYellow shadow-2xl overflow-hidden animate-pop max-h-[90vh] flex flex-col">
+      <!-- Header Modal -->
+      <div class="bg-gradient-to-r from-amber-400 via-sunYellow to-amber-300 px-5 py-4 flex items-center justify-between border-b-4 border-amber-500">
+        <div class="flex items-center gap-2.5">
+          <span class="text-3xl">🏆</span>
+          <div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900">Album 12 Stiker & Piala</h2>
+            <p class="text-xs sm:text-sm font-extrabold text-amber-900">Kumpulkan bintang untuk membuka semua stiker!</p>
+          </div>
+        </div>
+        <button type="button" data-action="closeStickerModal" class="btn-bounce w-10 h-10 rounded-2xl bg-white/80 hover:bg-white text-slate-800 font-display font-bold text-xl flex items-center justify-center shadow-sm">
+          ✕
+        </button>
+      </div>
+
+      <!-- Isi Modal -->
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">⭐</span>
+            <div>
+              <p class="text-xs font-extrabold text-sky-600 uppercase">Total Bintang & Kata</p>
+              <p id="modal-star-total" class="font-display font-bold text-xl sm:text-2xl text-slate-800">0 Bintang • 0/120 Kata</p>
+            </div>
+          </div>
+          <div id="next-sticker-hint" class="text-right text-xs sm:text-sm font-bold text-slate-600">
+            <!-- Info target stiker berikutnya -->
+          </div>
+        </div>
+
+        <!-- Grid 12 Stiker Koleksi -->
+        <div id="sticker-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <!-- Diisi otomatis oleh JS -->
+        </div>
+      </div>
+
+      <!-- Footer Modal & Reset Progres Aman -->
+      <div class="bg-slate-50 px-5 py-3.5 border-t-2 border-slate-200 flex items-center justify-between gap-2">
+        <div id="reset-confirm-area">
+          <button type="button" data-action="askResetProgress" class="text-xs sm:text-sm font-bold text-rose-500 hover:text-rose-700 underline">
+            Reset Semua Progres
+          </button>
+        </div>
+        <button type="button" data-action="closeStickerModal" class="btn-bounce bg-oceanBlue text-white border-b-4 border-blue-700 px-5 py-2 rounded-2xl font-display font-bold text-sm sm:text-base">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER SEDERHANA -->
+  <footer id="footer-text" class="text-center py-4 px-4 text-xs sm:text-sm font-bold text-slate-500">
+    ✨ KidsVocab Explorer • 120 Kosakata Bahasa Inggris Bergambar untuk Anak ✨
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: 120 KOSAKATA, SVG BUILDER, AUDIO, 4 GAME MODES & SETTINGS -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DEFINISI 10 KATEGORI
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 'all', name: 'Semua', icon: '🌈', color: 'bg-softPurple border-purple-800' },
+      { id: 'animals', name: 'Animals (Hewan)', icon: '🦁', color: 'bg-amber-500 border-amber-700' },
+      { id: 'fruits_veggies', name: 'Fruits & Veggies', icon: '🍎', color: 'bg-coralOrange border-rose-700' },
+      { id: 'food_drinks', name: 'Food & Drinks', icon: '🍕', color: 'bg-orange-500 border-orange-700' },
+      { id: 'vehicles', name: 'Vehicles (Kendaraan)', icon: '🚀', color: 'bg-oceanBlue border-blue-700' },
+      { id: 'nature', name: 'Nature & Weather', icon: '☀️', color: 'bg-mintGreen border-emerald-700' },
+      { id: 'body', name: 'Body Parts', icon: '🖐️', color: 'bg-teal-500 border-teal-700' },
+      { id: 'clothes', name: 'Clothes (Pakaian)', icon: '👕', color: 'bg-pink-500 border-pink-700' },
+      { id: 'shapes_colors', name: 'Shapes & Colors', icon: '🔷', color: 'bg-indigo-500 border-indigo-700' },
+      { id: 'home_school', name: 'Home & School', icon: '🎒', color: 'bg-cyan-600 border-cyan-800' },
+      { id: 'music_toys', name: 'Music & Toys', icon: '🎸', color: 'bg-fuchsia-500 border-fuchsia-700' }
+    ];
+
+    // =========================================================================
+    // 2. DATABASE 120 KOSAKATA LENGKAP (10 KATEGORI)
+    // =========================================================================
+    const VOCAB_DATA = [
+      // --- 1. ANIMALS (16 words) ---
+      { id: 'cat', category: 'animals', word: 'Cat', phonetic: '/kat/', meaning: 'Kucing', sentence: 'The cute cat drinks milk.', sentenceId: 'Kucing lucu itu minum susu.' },
+      { id: 'dog', category: 'animals', word: 'Dog', phonetic: '/dog/', meaning: 'Anjing', sentence: 'The happy dog wags its tail.', sentenceId: 'Anjing yang senang itu menggoyangkan ekornya.' },
+      { id: 'lion', category: 'animals', word: 'Lion', phonetic: '/lai-ən/', meaning: 'Singa', sentence: 'The big lion roars loudly.', sentenceId: 'Singa besar itu mengaum dengan keras.' },
+      { id: 'elephant', category: 'animals', word: 'Elephant', phonetic: '/el-ə-fənt/', meaning: 'Gajah', sentence: 'An elephant has a long trunk.', sentenceId: 'Gajah memiliki belalai yang panjang.' },
+      { id: 'rabbit', category: 'animals', word: 'Rabbit', phonetic: '/rab-it/', meaning: 'Kelinci', sentence: 'A white rabbit hops in the garden.', sentenceId: 'Kelinci putih melompat di taman.' },
+      { id: 'bird', category: 'animals', word: 'Bird', phonetic: '/bərd/', meaning: 'Burung', sentence: 'The little blue bird sings sweetly.', sentenceId: 'Burung biru kecil bernyanyi dengan merdu.' },
+      { id: 'fish', category: 'animals', word: 'Fish', phonetic: '/fish/', meaning: 'Ikan', sentence: 'An orange fish swims in the water.', sentenceId: 'Ikan oranye berenang di dalam air.' },
+      { id: 'butterfly', category: 'animals', word: 'Butterfly', phonetic: '/bət-ər-flai/', meaning: 'Kupu-kupu', sentence: 'A colorful butterfly lands on a flower.', sentenceId: 'Kupu-kupu warna-warni hinggap di bunga.' },
+      { id: 'frog', category: 'animals', word: 'Frog', phonetic: '/frog/', meaning: 'Katak', sentence: 'The green frog jumps on a lily pad.', sentenceId: 'Katak hijau melompat di atas daun teratai.' },
+      { id: 'bear', category: 'animals', word: 'Bear', phonetic: '/bair/', meaning: 'Beruang', sentence: 'The brown bear loves sweet honey.', sentenceId: 'Beruang cokelat suka madu yang manis.' },
+      { id: 'monkey', category: 'animals', word: 'Monkey', phonetic: '/məng-kee/', meaning: 'Monyet', sentence: 'The playful monkey climbs the tree.', sentenceId: 'Monyet yang lincah memanjat pohon.' },
+      { id: 'giraffe', category: 'animals', word: 'Giraffe', phonetic: '/jə-raf/', meaning: 'Jerapah', sentence: 'A giraffe has a very long neck.', sentenceId: 'Jerapah memiliki leher yang sangat panjang.' },
+      { id: 'zebra', category: 'animals', word: 'Zebra', phonetic: '/zee-brə/', meaning: 'Zebra', sentence: 'The zebra has black and white stripes.', sentenceId: 'Zebra memiliki garis-garis hitam dan putih.' },
+      { id: 'turtle', category: 'animals', word: 'Turtle', phonetic: '/tər-tl/', meaning: 'Kura-kura', sentence: 'The green turtle walks very slowly.', sentenceId: 'Kura-kura hijau berjalan sangat pelan.' },
+      { id: 'penguin', category: 'animals', word: 'Penguin', phonetic: '/peng-gwin/', meaning: 'Penguin', sentence: 'The penguin loves swimming in cold water.', sentenceId: 'Penguin suka berenang di air dingin.' },
+      { id: 'bee', category: 'animals', word: 'Bee', phonetic: '/bee/', meaning: 'Lebah', sentence: 'The busy yellow bee makes honey.', sentenceId: 'Lebah kuning yang rajin membuat madu.' },
+
+      // --- 2. FRUITS & VEGGIES (14 words) ---
+      { id: 'apple', category: 'fruits_veggies', word: 'Apple', phonetic: '/ap-əl/', meaning: 'Apel', sentence: 'I eat a crunchy red apple.', sentenceId: 'Aku makan apel merah yang renyah.' },
+      { id: 'banana', category: 'fruits_veggies', word: 'Banana', phonetic: '/bə-nan-ə/', meaning: 'Pisang', sentence: 'This yellow banana is sweet and soft.', sentenceId: 'Pisang kuning ini manis dan lembut.' },
+      { id: 'orange', category: 'fruits_veggies', word: 'Orange', phonetic: '/or-inj/', meaning: 'Jeruk', sentence: 'An orange is full of vitamin C.', sentenceId: 'Buah jeruk kaya akan vitamin C.' },
+      { id: 'strawberry', category: 'fruits_veggies', word: 'Strawberry', phonetic: '/straw-ber-ee/', meaning: 'Stroberi', sentence: 'The red strawberry tastes very sweet.', sentenceId: 'Stroberi merah itu rasanya sangat manis.' },
+      { id: 'watermelon', category: 'fruits_veggies', word: 'Watermelon', phonetic: '/waw-tər-mel-ən/', meaning: 'Semangka', sentence: 'Watermelon is juicy and refreshing.', sentenceId: 'Semangka itu berair dan menyegarkan.' },
+      { id: 'grape', category: 'fruits_veggies', word: 'Grape', phonetic: '/grayp/', meaning: 'Anggur', sentence: 'Purple grapes grow in a bunch.', sentenceId: 'Anggur ungu tumbuh bergerombol.' },
+      { id: 'pineapple', category: 'fruits_veggies', word: 'Pineapple', phonetic: '/pain-ap-əl/', meaning: 'Nanas', sentence: 'A pineapple has a spiky green crown.', sentenceId: 'Nanas memiliki mahkota hijau berduri.' },
+      { id: 'mango', category: 'fruits_veggies', word: 'Mango', phonetic: '/mang-goh/', meaning: 'Mangga', sentence: 'Ripe mango is golden and delicious.', sentenceId: 'Mangga matang berwarna keemasan dan lezat.' },
+      { id: 'carrot', category: 'fruits_veggies', word: 'Carrot', phonetic: '/kar-ət/', meaning: 'Wortel', sentence: 'Rabbits love eating crunchy carrots.', sentenceId: 'Kelinci suka makan wortel yang renyah.' },
+      { id: 'corn', category: 'fruits_veggies', word: 'Corn', phonetic: '/korn/', meaning: 'Jagung', sentence: 'Yellow corn tastes great when grilled.', sentenceId: 'Jagung kuning terasa enak saat dibakar.' },
+      { id: 'broccoli', category: 'fruits_veggies', word: 'Broccoli', phonetic: '/brok-ə-lee/', meaning: 'Brokoli', sentence: 'Green broccoli looks like a tiny tree.', sentenceId: 'Brokoli hijau terlihat seperti pohon kecil.' },
+      { id: 'tomato', category: 'fruits_veggies', word: 'Tomato', phonetic: '/tə-may-toh/', meaning: 'Tomat', sentence: 'A red tomato is round and smooth.', sentenceId: 'Tomat merah itu bulat dan halus.' },
+      { id: 'cherry', category: 'fruits_veggies', word: 'Cherry', phonetic: '/cher-ee/', meaning: 'Ceri', sentence: 'Two red cherries hang on one stem.', sentenceId: 'Dua buah ceri merah menggantung di satu tangkai.' },
+      { id: 'avocado', category: 'fruits_veggies', word: 'Avocado', phonetic: '/av-ə-kah-doh/', meaning: 'Alpukat', sentence: 'An avocado has a big round seed inside.', sentenceId: 'Alpukat memiliki biji bulat besar di dalamnya.' },
+
+      // --- 3. FOOD & DRINKS (12 words) ---
+      { id: 'milk', category: 'food_drinks', word: 'Milk', phonetic: '/milk/', meaning: 'Susu', sentence: 'I drink fresh milk every morning.', sentenceId: 'Aku minum susu segar setiap pagi.' },
+      { id: 'bread', category: 'food_drinks', word: 'Bread', phonetic: '/bred/', meaning: 'Roti', sentence: 'We eat warm bread for breakfast.', sentenceId: 'Kami makan roti hangat untuk sarapan.' },
+      { id: 'egg', category: 'food_drinks', word: 'Egg', phonetic: '/eg/', meaning: 'Telur', sentence: 'A fried egg has a yellow yolk.', sentenceId: 'Telur goreng memiliki kuning telur di tengahnya.' },
+      { id: 'cheese', category: 'food_drinks', word: 'Cheese', phonetic: '/cheez/', meaning: 'Keju', sentence: 'Yellow cheese is yummy on a sandwich.', sentenceId: 'Keju kuning sangat enak di atas roti lapis.' },
+      { id: 'cake', category: 'food_drinks', word: 'Cake', phonetic: '/kayk/', meaning: 'Kue Ulang Tahun', sentence: 'The birthday cake has a bright candle.', sentenceId: 'Kue ulang tahun memiliki lilin yang menyala.' },
+      { id: 'ice_cream', category: 'food_drinks', word: 'Ice Cream', phonetic: '/ais kreem/', meaning: 'Es Krim', sentence: 'Ice cream is cold, sweet, and creamy.', sentenceId: 'Es krim itu dingin, manis, dan lembut.' },
+      { id: 'pizza', category: 'food_drinks', word: 'Pizza', phonetic: '/peet-sə/', meaning: 'Piza', sentence: 'We share a hot slice of pizza.', sentenceId: 'Kami berbagi sepotong piza hangat.' },
+      { id: 'rice', category: 'food_drinks', word: 'Rice', phonetic: '/rais/', meaning: 'Nasi', sentence: 'A bowl of white rice gives us energy.', sentenceId: 'Semangkuk nasi putih memberi kita tenaga.' },
+      { id: 'cookie', category: 'food_drinks', word: 'Cookie', phonetic: '/kook-ee/', meaning: 'Biskuit / Kukis', sentence: 'This chocolate chip cookie is crunchy.', sentenceId: 'Kukis cokelat ini sangat renyah.' },
+      { id: 'juice', category: 'food_drinks', word: 'Juice', phonetic: '/joos/', meaning: 'Jus Buah', sentence: 'Cold orange juice is very tasty.', sentenceId: 'Jus jeruk dingin rasanya sangat lezat.' },
+      { id: 'honey', category: 'food_drinks', word: 'Honey', phonetic: '/hən-ee/', meaning: 'Madu', sentence: 'Golden honey comes from busy bees.', sentenceId: 'Madu keemasan berasal dari lebah yang rajin.' },
+      { id: 'donut', category: 'food_drinks', word: 'Donut', phonetic: '/doh-nət/', meaning: 'Donat', sentence: 'The pink donut has colorful sprinkles.', sentenceId: 'Donat merah muda itu punya taburan warna-warni.' },
+
+      // --- 4. VEHICLES (12 words) ---
+      { id: 'car', category: 'vehicles', word: 'Car', phonetic: '/kar/', meaning: 'Mobil', sentence: 'The red car has four round wheels.', sentenceId: 'Mobil merah itu punya empat roda bulat.' },
+      { id: 'bus', category: 'vehicles', word: 'Bus', phonetic: '/bəs/', meaning: 'Bus', sentence: 'Students ride the yellow school bus.', sentenceId: 'Para murid naik bus sekolah berwarna kuning.' },
+      { id: 'train', category: 'vehicles', word: 'Train', phonetic: '/trayn/', meaning: 'Kereta Api', sentence: 'The long train runs on metal tracks.', sentenceId: 'Kereta api panjang berjalan di atas rel.' },
+      { id: 'airplane', category: 'vehicles', word: 'Airplane', phonetic: '/air-playn/', meaning: 'Pesawat Terbang', sentence: 'The airplane flies above the white clouds.', sentenceId: 'Pesawat terbang di atas awan putih.' },
+      { id: 'ship', category: 'vehicles', word: 'Ship', phonetic: '/ship/', meaning: 'Kapal Laut', sentence: 'A big ship sails across the blue sea.', sentenceId: 'Kapal besar berlayar melintasi laut biru.' },
+      { id: 'bicycle', category: 'vehicles', word: 'Bicycle', phonetic: '/bai-si-kəl/', meaning: 'Sepeda', sentence: 'I pedal my bicycle in the park.', sentenceId: 'Aku mengayuh sepedaku di taman.' },
+      { id: 'rocket', category: 'vehicles', word: 'Rocket', phonetic: '/rok-it/', meaning: 'Roket', sentence: 'The rocket blasts off into outer space!', sentenceId: 'Roket meluncur menuju luar angkasa!' },
+      { id: 'helicopter', category: 'vehicles', word: 'Helicopter', phonetic: '/hel-i-kop-tər/', meaning: 'Helikopter', sentence: 'The helicopter spins its top blades.', sentenceId: 'Helikopter memutar baling-baling atasnya.' },
+      { id: 'motorcycle', category: 'vehicles', word: 'Motorcycle', phonetic: '/moh-tər-sai-kəl/', meaning: 'Sepeda Motor', sentence: 'A motorcycle is fast and has two wheels.', sentenceId: 'Sepeda motor itu cepat dan beroda dua.' },
+      { id: 'fire_truck', category: 'vehicles', word: 'Fire Truck', phonetic: '/fair trək/', meaning: 'Mobil Pemadam', sentence: 'The red fire truck has a loud siren.', sentenceId: 'Mobil pemadam merah punya sirene yang nyaring.' },
+      { id: 'submarine', category: 'vehicles', word: 'Submarine', phonetic: '/səb-mə-reen/', meaning: 'Kapal Selam', sentence: 'A yellow submarine explores deep underwater.', sentenceId: 'Kapal selam kuning menjelajahi bawah laut.' },
+      { id: 'hot_air_balloon', category: 'vehicles', word: 'Hot Air Balloon', phonetic: '/hot air bə-loon/', meaning: 'Balon Udara', sentence: 'The colorful hot air balloon floats gently.', sentenceId: 'Balon udara warna-warni melayang dengan lembut.' },
+
+      // --- 5. NATURE & WEATHER (12 words) ---
+      { id: 'sun', category: 'nature', word: 'Sun', phonetic: '/sən/', meaning: 'Matahari', sentence: 'The bright sun shines in the morning.', sentenceId: 'Matahari cerah bersinar di pagi hari.' },
+      { id: 'moon', category: 'nature', word: 'Moon', phonetic: '/moon/', meaning: 'Bulan', sentence: 'The crescent moon glows at night.', sentenceId: 'Bulan sabit bersinar di malam hari.' },
+      { id: 'star', category: 'nature', word: 'Star', phonetic: '/star/', meaning: 'Bintang', sentence: 'Twinkling stars fill the dark sky.', sentenceId: 'Bintang berkelap-kelip memenuhi langit malam.' },
+      { id: 'cloud', category: 'nature', word: 'Cloud', phonetic: '/klowd/', meaning: 'Awan', sentence: 'A soft white cloud floats in the sky.', sentenceId: 'Awan putih lembut melayang di langit.' },
+      { id: 'rain', category: 'nature', word: 'Rain', phonetic: '/rayn/', meaning: 'Hujan', sentence: 'Cool rain drops help flowers grow.', sentenceId: 'Tetesan hujan sejuk membantu bunga tumbuh.' },
+      { id: 'rainbow', category: 'nature', word: 'Rainbow', phonetic: '/rayn-boh/', meaning: 'Pelangi', sentence: 'A rainbow has seven bright colors.', sentenceId: 'Pelangi memiliki tujuh warna yang cerah.' },
+      { id: 'tree', category: 'nature', word: 'Tree', phonetic: '/tree/', meaning: 'Pohon', sentence: 'The tall green tree gives cool shade.', sentenceId: 'Pohon hijau tinggi memberi keteduhan.' },
+      { id: 'flower', category: 'nature', word: 'Flower', phonetic: '/flow-ər/', meaning: 'Bunga', sentence: 'This pink flower smells wonderful.', sentenceId: 'Bunga merah muda ini baunya harum.' },
+      { id: 'mountain', category: 'nature', word: 'Mountain', phonetic: '/mown-tən/', meaning: 'Gunung', sentence: 'The high mountain has snow on top.', sentenceId: 'Gunung tinggi itu memiliki salju di puncaknya.' },
+      { id: 'ocean', category: 'nature', word: 'Ocean', phonetic: '/oh-shən/', meaning: 'Lautan', sentence: 'Blue waves roll in the wide ocean.', sentenceId: 'Ombak biru bergulung di lautan luas.' },
+      { id: 'volcano', category: 'nature', word: 'Volcano', phonetic: '/vol-kay-noh/', meaning: 'Gunung Berapi', sentence: 'A volcano has hot orange lava inside.', sentenceId: 'Gunung berapi memiliki lava oranye panas di dalamnya.' },
+      { id: 'snowflake', category: 'nature', word: 'Snowflake', phonetic: '/snoh-flayk/', meaning: 'Kepingan Salju', sentence: 'Every icy snowflake has a pretty pattern.', sentenceId: 'Setiap kepingan salju memiliki pola yang indah.' },
+
+      // --- 6. BODY PARTS (10 words) ---
+      { id: 'eye', category: 'body', word: 'Eye', phonetic: '/ai/', meaning: 'Mata', sentence: 'I use my eyes to read books.', sentenceId: 'Aku menggunakan mataku untuk membaca buku.' },
+      { id: 'ear', category: 'body', word: 'Ear', phonetic: '/eer/', meaning: 'Telinga', sentence: 'We listen to music with our ears.', sentenceId: 'Kita mendengarkan musik dengan telinga kita.' },
+      { id: 'nose', category: 'body', word: 'Nose', phonetic: '/nohz/', meaning: 'Hidung', sentence: 'I smell sweet flowers with my nose.', sentenceId: 'Aku mencium harum bunga dengan hidungku.' },
+      { id: 'mouth', category: 'body', word: 'Mouth', phonetic: '/mowth/', meaning: 'Mulut', sentence: 'We smile, talk, and eat with our mouth.', sentenceId: 'Kita tersenyum, berbicara, dan makan dengan mulut.' },
+      { id: 'hand', category: 'body', word: 'Hand', phonetic: '/hand/', meaning: 'Tangan', sentence: 'Wave your hand to say hello!', sentenceId: 'Lambaikan tanganmu untuk menyapa halo!' },
+      { id: 'foot', category: 'body', word: 'Foot', phonetic: '/foot/', meaning: 'Kaki', sentence: 'I put socks and shoes on my foot.', sentenceId: 'Aku memakai kaus kaki dan sepatu di kakiku.' },
+      { id: 'hair', category: 'body', word: 'Hair', phonetic: '/hair/', meaning: 'Rambut', sentence: 'I comb my hair every morning.', sentenceId: 'Aku menyisir rambutku setiap pagi.' },
+      { id: 'tooth', category: 'body', word: 'Tooth', phonetic: '/tooth/', meaning: 'Gigi', sentence: 'Brush your teeth to keep them clean!', sentenceId: 'Sikat gigimu agar tetap bersih!' },
+      { id: 'heart', category: 'body', word: 'Heart', phonetic: '/hart/', meaning: 'Jantung / Hati', sentence: 'My heart beats fast when I run.', sentenceId: 'Jantungku berdetak cepat saat aku berlari.' },
+      { id: 'finger', category: 'body', word: 'Finger', phonetic: '/fing-gər/', meaning: 'Jari', sentence: 'We have five fingers on each hand.', sentenceId: 'Kita punya lima jari di setiap tangan.' },
+
+      // --- 7. CLOTHES (10 words) ---
+      { id: 'shirt', category: 'clothes', word: 'Shirt', phonetic: '/shərt/', meaning: 'Baju / Kaus', sentence: 'He wears a clean blue shirt.', sentenceId: 'Dia memakai kaus biru yang bersih.' },
+      { id: 'pants', category: 'clothes', word: 'Pants', phonetic: '/pants/', meaning: 'Celana Panjang', sentence: 'These comfy pants have two pockets.', sentenceId: 'Celana nyaman ini memiliki dua saku.' },
+      { id: 'dress', category: 'clothes', word: 'Dress', phonetic: '/dres/', meaning: 'Gaun', sentence: 'She wears a pretty pink dress.', sentenceId: 'Dia memakai gaun merah muda yang cantik.' },
+      { id: 'shoes', category: 'clothes', word: 'Shoes', phonetic: '/shooz/', meaning: 'Sepatu', sentence: 'Tie your shoes before running outside.', sentenceId: 'Ikat tali sepatumu sebelum berlari di luar.' },
+      { id: 'hat', category: 'clothes', word: 'Hat', phonetic: '/hat/', meaning: 'Topi', sentence: 'A sun hat keeps my head cool.', sentenceId: 'Topi menjaga kepalaku tetap sejuk.' },
+      { id: 'socks', category: 'clothes', word: 'Socks', phonetic: '/soks/', meaning: 'Kaus Kaki', sentence: 'Warm striped socks keep feet cozy.', sentenceId: 'Kaus kaki bergaris membuat kaki hangat.' },
+      { id: 'glasses', category: 'clothes', word: 'Glasses', phonetic: '/glas-iz/', meaning: 'Kacamata', sentence: 'Glasses help us see clearly.', sentenceId: 'Kacamata membantu kita melihat dengan jelas.' },
+      { id: 'jacket', category: 'clothes', word: 'Jacket', phonetic: '/jak-it/', meaning: 'Jaket', sentence: 'Wear a warm jacket on chilly days.', sentenceId: 'Pakailah jaket hangat saat hari dingin.' },
+      { id: 'crown', category: 'clothes', word: 'Crown', phonetic: '/krown/', meaning: 'Mahkota', sentence: 'The golden crown shines with jewels.', sentenceId: 'Mahkota emas itu berkilau dengan permata.' },
+      { id: 'umbrella', category: 'clothes', word: 'Umbrella', phonetic: '/əm-brel-ə/', meaning: 'Payung', sentence: 'Open your umbrella when it rains.', sentenceId: 'Buka payungmu saat hari sedang hujan.' },
+
+      // --- 8. SHAPES & COLORS (12 words) ---
+      { id: 'circle', category: 'shapes_colors', word: 'Circle', phonetic: '/sər-kəl/', meaning: 'Lingkaran', sentence: 'A wheel and a clock look like a circle.', sentenceId: 'Roda dan jam berbentuk seperti lingkaran.' },
+      { id: 'square', category: 'shapes_colors', word: 'Square', phonetic: '/skwair/', meaning: 'Persegi', sentence: 'A square has four equal straight sides.', sentenceId: 'Persegi punya empat sisi lurus sama panjang.' },
+      { id: 'triangle', category: 'shapes_colors', word: 'Triangle', phonetic: '/trai-ang-gəl/', meaning: 'Segitiga', sentence: 'A pizza slice looks like a triangle.', sentenceId: 'Potongan piza terlihat seperti segitiga.' },
+      { id: 'star_shape', category: 'shapes_colors', word: 'Star Shape', phonetic: '/star shayp/', meaning: 'Bentuk Bintang', sentence: 'This golden star shape has five points.', sentenceId: 'Bentuk bintang emas ini punya lima sudut.' },
+      { id: 'heart_shape', category: 'shapes_colors', word: 'Heart Shape', phonetic: '/hart shayp/', meaning: 'Bentuk Hati', sentence: 'We draw a heart shape to show love.', sentenceId: 'Kita menggambar bentuk hati untuk tanda sayang.' },
+      { id: 'diamond', category: 'shapes_colors', word: 'Diamond', phonetic: '/dai-mənd/', meaning: 'Belah Ketupat', sentence: 'A flying kite has a diamond shape.', sentenceId: 'Layang-layang terbang berbentuk belah ketupat.' },
+      { id: 'red', category: 'shapes_colors', word: 'Red', phonetic: '/red/', meaning: 'Merah', sentence: 'Apples, strawberries, and fire trucks are red.', sentenceId: 'Apel, stroberi, dan mobil pemadam berwarna merah.' },
+      { id: 'blue', category: 'shapes_colors', word: 'Blue', phonetic: '/bloo/', meaning: 'Biru', sentence: 'The daytime sky and ocean are blue.', sentenceId: 'Langit siang hari dan lautan berwarna biru.' },
+      { id: 'yellow', category: 'shapes_colors', word: 'Yellow', phonetic: '/yel-oh/', meaning: 'Kuning', sentence: 'Bananas and sunflowers are bright yellow.', sentenceId: 'Pisang dan bunga matahari berwarna kuning cerah.' },
+      { id: 'green', category: 'shapes_colors', word: 'Green', phonetic: '/green/', meaning: 'Hijau', sentence: 'Grass, leaves, and frogs are green.', sentenceId: 'Rumput, daun, dan katak berwarna hijau.' },
+      { id: 'purple', category: 'shapes_colors', word: 'Purple', phonetic: '/pər-pəl/', meaning: 'Ungu', sentence: 'Sweet grapes and eggplants are purple.', sentenceId: 'Anggur manis dan terong berwarna ungu.' },
+      { id: 'pink', category: 'shapes_colors', word: 'Pink', phonetic: '/pingk/', meaning: 'Merah Muda', sentence: 'Cotton candy and flamingos are pink.', sentenceId: 'Arum manis dan flamingo berwarna merah muda.' },
+
+      // --- 9. HOME & SCHOOL (12 words) ---
+      { id: 'book', category: 'home_school', word: 'Book', phonetic: '/book/', meaning: 'Buku', sentence: 'Reading a storybook is so much fun.', sentenceId: 'Membaca buku cerita sangat menyenangkan.' },
+      { id: 'pencil', category: 'home_school', word: 'Pencil', phonetic: '/pen-səl/', meaning: 'Pensil', sentence: 'I write and draw with my yellow pencil.', sentenceId: 'Aku menulis dan menggambar dengan pensil kuningku.' },
+      { id: 'clock', category: 'home_school', word: 'Clock', phonetic: '/klok/', meaning: 'Jam', sentence: 'The wall clock tells us the time.', sentenceId: 'Jam dinding memberitahu kita waktu.' },
+      { id: 'house', category: 'home_school', word: 'House', phonetic: '/hows/', meaning: 'Rumah', sentence: 'Our cozy house has a red roof.', sentenceId: 'Rumah nyaman kami memiliki atap merah.' },
+      { id: 'chair', category: 'home_school', word: 'Chair', phonetic: '/chair/', meaning: 'Kursi', sentence: 'Sit nicely on your wooden chair.', sentenceId: 'Duduklah dengan rapi di kursi kayumu.' },
+      { id: 'table', category: 'home_school', word: 'Table', phonetic: '/tay-bəl/', meaning: 'Meja', sentence: 'We put our books on the study table.', sentenceId: 'Kami meletakkan buku-buku di atas meja belajar.' },
+      { id: 'bed', category: 'home_school', word: 'Bed', phonetic: '/bed/', meaning: 'Tempat Tidur', sentence: 'I sleep peacefully in my soft bed.', sentenceId: 'Aku tidur nyenyak di tempat tidurku yang empuk.' },
+      { id: 'lamp', category: 'home_school', word: 'Lamp', phonetic: '/lamp/', meaning: 'Lampu', sentence: 'Turn on the lamp when the room is dark.', sentenceId: 'Nyalakan lampu saat ruangan gelap.' },
+      { id: 'backpack', category: 'home_school', word: 'Backpack', phonetic: '/bak-pak/', meaning: 'Tas Ransel', sentence: 'I carry my school supplies in a backpack.', sentenceId: 'Aku membawa perlengkapan sekolah di tas ransel.' },
+      { id: 'scissors', category: 'home_school', word: 'Scissors', phonetic: '/siz-ərz/', meaning: 'Gunting', sentence: 'We cut colorful paper with safe scissors.', sentenceId: 'Kita menggunting kertas warna dengan gunting aman.' },
+      { id: 'globe', category: 'home_school', word: 'Globe', phonetic: '/glohb/', meaning: 'Bola Dunia', sentence: 'A globe shows countries and oceans on Earth.', sentenceId: 'Bola dunia menunjukkan negara dan lautan di Bumi.' },
+      { id: 'key', category: 'home_school', word: 'Key', phonetic: '/kee/', meaning: 'Kunci', sentence: 'Use the golden key to unlock the door.', sentenceId: 'Gunakan kunci emas untuk membuka pintu.' },
+
+      // --- 10. MUSIC & TOYS (10 words) ---
+      { id: 'ball', category: 'music_toys', word: 'Ball', phonetic: '/bawl/', meaning: 'Bola', sentence: 'Let us kick and bounce the soccer ball!', sentenceId: 'Ayo tendang dan pantulkan bola sepak ini!' },
+      { id: 'teddy_bear', category: 'music_toys', word: 'Teddy Bear', phonetic: '/ted-ee bair/', meaning: 'Boneka Beruang', sentence: 'My fluffy teddy bear is soft to hug.', sentenceId: 'Boneka beruang berbuluku lembut untuk dipeluk.' },
+      { id: 'robot', category: 'music_toys', word: 'Robot', phonetic: '/roh-bot/', meaning: 'Robot', sentence: 'The friendly toy robot blinks its lights.', sentenceId: 'Mainan robot yang ramah mengedipkan lampunya.' },
+      { id: 'kite', category: 'music_toys', word: 'Kite', phonetic: '/kait/', meaning: 'Layang-layang', sentence: 'The colorful kite flies high in the wind.', sentenceId: 'Layang-layang warna-warni terbang tinggi tertiup angin.' },
+      { id: 'guitar', category: 'music_toys', word: 'Guitar', phonetic: '/gi-tar/', meaning: 'Gitar', sentence: 'Strum the strings of the wooden guitar.', sentenceId: 'Petik senar gitar kayu untuk bermain musik.' },
+      { id: 'drum', category: 'music_toys', word: 'Drum', phonetic: '/drəm/', meaning: 'Drum / Gendang', sentence: 'Tap the red drum to make a happy beat!', sentenceId: 'Pukul drum merah untuk membuat irama ceria!' },
+      { id: 'piano', category: 'music_toys', word: 'Piano', phonetic: '/pee-an-oh/', meaning: 'Piano', sentence: 'Press the black and white piano keys.', sentenceId: 'Tekan tuts piano hitam dan putih.' },
+      { id: 'puzzle', category: 'music_toys', word: 'Puzzle', phonetic: '/pəz-əl/', meaning: 'Teka-teki / Puzzle', sentence: 'Connect the puzzle pieces together.', sentenceId: 'Satukan kepingan-kepingan puzzle bersama-sama.' },
+      { id: 'doll', category: 'music_toys', word: 'Doll', phonetic: '/dol/', meaning: 'Boneka', sentence: 'The cute doll wears a ribbon bow.', sentenceId: 'Boneka lucu itu memakai pita cantik.' },
+      { id: 'blocks', category: 'music_toys', word: 'Blocks', phonetic: '/bloks/', meaning: 'Balok Mainan', sentence: 'We build a tall tower with colorful blocks.', sentenceId: 'Kami membangun menara tinggi dari balok warna-warni.' }
+    ];
+
+    // =========================================================================
+    // 3. MODULAR SVG BUILDER UNTUK SEMUA 120 KOSAKATA
+    // =========================================================================
+    function buildVocabSVG(id) {
+      const shapes = {
+        // --- ANIMALS (16) ---
+        cat: `<circle cx="60" cy="66" r="34" fill="#FDBA74"/><polygon points="30,44 36,18 54,36" fill="#FB923C"/><polygon points="35,40 38,24 50,36" fill="#FBCFE8"/><polygon points="90,44 84,18 66,36" fill="#FB923C"/><polygon points="85,40 82,24 70,36" fill="#FBCFE8"/><circle cx="48" cy="62" r="4.5" fill="#1E293B"/><circle cx="72" cy="62" r="4.5" fill="#1E293B"/><circle cx="49.5" cy="60.5" r="1.5" fill="#FFF"/><circle cx="73.5" cy="60.5" r="1.5" fill="#FFF"/><polygon points="56,71 64,71 60,76" fill="#F43F5E"/><path d="M53 79 Q60 84 60 76 Q60 84 67 79" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/><line x1="22" y1="68" x2="40" y2="70" stroke="#9A3412" stroke-width="2"/><line x1="22" y1="76" x2="40" y2="75" stroke="#9A3412" stroke-width="2"/><line x1="98" y1="68" x2="80" y2="70" stroke="#9A3412" stroke-width="2"/><line x1="98" y1="76" x2="80" y2="75" stroke="#9A3412" stroke-width="2"/>`,
+        dog: `<ellipse cx="28" cy="62" rx="12" ry="24" transform="rotate(15 28 62)" fill="#92400E"/><ellipse cx="92" cy="62" rx="12" ry="24" transform="rotate(-15 92 62)" fill="#92400E"/><circle cx="60" cy="62" r="34" fill="#D97706"/><ellipse cx="60" cy="72" rx="18" ry="14" fill="#FEF3C7"/><circle cx="47" cy="54" r="4.5" fill="#1E293B"/><circle cx="73" cy="54" r="4.5" fill="#1E293B"/><circle cx="48.5" cy="52.5" r="1.5" fill="#FFF"/><circle cx="74.5" cy="52.5" r="1.5" fill="#FFF"/><ellipse cx="60" cy="67" rx="6" ry="4.5" fill="#1E293B"/><path d="M53 76 Q60 83 67 76" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M56 79 Q60 88 64 79 Z" fill="#FB7185"/>`,
+        lion: `<circle cx="60" cy="62" r="44" fill="#E67E22"/><circle cx="60" cy="62" r="36" fill="#D35400"/><circle cx="34" cy="36" r="10" fill="#F39C12"/><circle cx="86" cy="36" r="10" fill="#F39C12"/><circle cx="60" cy="64" r="28" fill="#F5B041"/><ellipse cx="60" cy="72" rx="14" ry="11" fill="#FDEBD0"/><circle cx="49" cy="56" r="4" fill="#1E293B"/><circle cx="71" cy="56" r="4" fill="#1E293B"/><path d="M55 67 L65 67 L60 73 Z" fill="#5D4037"/><path d="M53 77 Q60 82 67 77" stroke="#5D4037" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+        elephant: `<ellipse cx="26" cy="58" rx="18" ry="24" fill="#7FB3D5"/><ellipse cx="26" cy="58" rx="11" ry="16" fill="#F5B7B1"/><ellipse cx="94" cy="58" rx="18" ry="24" fill="#7FB3D5"/><ellipse cx="94" cy="58" rx="11" ry="16" fill="#F5B7B1"/><circle cx="60" cy="56" r="30" fill="#85C1E9"/><path d="M52 64 Q52 98 68 98 Q76 98 76 90 Q76 84 69 84 Q64 84 64 90" stroke="#5DADE2" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="48" cy="49" r="4" fill="#1E293B"/><circle cx="72" cy="49" r="4" fill="#1E293B"/>`,
+        rabbit: `<ellipse cx="44" cy="34" rx="10" ry="26" transform="rotate(-8 44 34)" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><ellipse cx="44" cy="34" rx="5" ry="18" transform="rotate(-8 44 34)" fill="#F48FB1"/><ellipse cx="76" cy="34" rx="10" ry="26" transform="rotate(8 76 34)" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><ellipse cx="76" cy="34" rx="5" ry="18" transform="rotate(8 76 34)" fill="#F48FB1"/><ellipse cx="60" cy="76" rx="32" ry="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="48" cy="70" r="4" fill="#1E293B"/><circle cx="72" cy="70" r="4" fill="#1E293B"/><ellipse cx="60" cy="79" rx="4.5" ry="3.5" fill="#F06292"/><path d="M53 85 Q60 90 67 85" stroke="#475569" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+        bird: `<path d="M22 66 L10 56 L14 70 L8 78 L24 74 Z" fill="#0284C7"/><ellipse cx="60" cy="64" rx="32" ry="26" fill="#38BDF8"/><path d="M44 64 C52 54 68 58 64 72 C56 76 46 72 44 64 Z" fill="#BAE6FD"/><polygon points="90,58 108,64 90,70" fill="#FACC15"/><circle cx="76" cy="56" r="4" fill="#1E293B"/><circle cx="77.5" cy="54.5" r="1.4" fill="#FFF"/><line x1="54" y1="89" x2="54" y2="102" stroke="#F59E0B" stroke-width="3"/><line x1="66" y1="89" x2="66" y2="102" stroke="#F59E0B" stroke-width="3"/>`,
+        fish: `<polygon points="84,60 110,38 104,60 110,82" fill="#F97316"/><ellipse cx="52" cy="60" rx="36" ry="24" fill="#FB923C"/><path d="M44 37 L58 22 L66 39 Z" fill="#EA580C"/><path d="M56 44 Q48 60 56 76" stroke="#FED7AA" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="54" r="4.5" fill="#1E293B"/><circle cx="33.5" cy="52.5" r="1.5" fill="#FFF"/><path d="M20 64 Q26 68 30 64" stroke="#9A3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+        butterfly: `<ellipse cx="36" cy="44" rx="22" ry="18" fill="#F472B6"/><ellipse cx="84" cy="44" rx="22" ry="18" fill="#F472B6"/><ellipse cx="38" cy="76" rx="18" ry="15" fill="#C084FC"/><ellipse cx="82" cy="76" rx="18" ry="15" fill="#C084FC"/><circle cx="36" cy="44" r="7" fill="#FEF08A"/><circle cx="84" cy="44" r="7" fill="#FEF08A"/><rect x="55" y="30" width="10" height="62" rx="5" fill="#334155"/><path d="M57 30 Q48 16 42 18 M63 30 Q72 16 78 18" stroke="#334155" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+        frog: `<circle cx="42" cy="38" r="13" fill="#22C55E"/><circle cx="78" cy="38" r="13" fill="#22C55E"/><circle cx="42" cy="38" r="6" fill="#FFFFFF"/><circle cx="78" cy="38" r="6" fill="#FFFFFF"/><circle cx="42" cy="38" r="3" fill="#1E293B"/><circle cx="78" cy="38" r="3" fill="#1E293B"/><ellipse cx="60" cy="68" rx="38" ry="26" fill="#4ADE80"/><ellipse cx="60" cy="76" rx="26" ry="14" fill="#BBF7D0"/><path d="M40 66 Q60 80 80 66" stroke="#15803D" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+        bear: `<circle cx="32" cy="36" r="14" fill="#78350F"/><circle cx="32" cy="36" r="7" fill="#D97706"/><circle cx="88" cy="36" r="14" fill="#78350F"/><circle cx="88" cy="36" r="7" fill="#D97706"/><circle cx="60" cy="64" r="34" fill="#92400E"/><ellipse cx="60" cy="72" rx="16" ry="13" fill="#FDE68A"/><circle cx="48" cy="56" r="4" fill="#1E293B"/><circle cx="72" cy="56" r="4" fill="#1E293B"/><ellipse cx="60" cy="67" rx="5.5" ry="4" fill="#1E293B"/><path d="M53 76 Q60 81 67 76" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+        monkey: `<circle cx="26" cy="56" r="14" fill="#8D6E63"/><circle cx="26" cy="56" r="8" fill="#FFCCBC"/><circle cx="94" cy="56" r="14" fill="#8D6E63"/><circle cx="94" cy="56" r="8" fill="#FFCCBC"/><circle cx="60" cy="58" r="32" fill="#6D4C41"/><ellipse cx="49" cy="50" rx="12" ry="13" fill="#FFE0B2"/><ellipse cx="71" cy="50" rx="12" ry="13" fill="#FFE0B2"/><ellipse cx="60" cy="68" rx="22" ry="17" fill="#FFE0B2"/><circle cx="49" cy="50" r="4" fill="#1E293B"/><circle cx="71" cy="50" r="4" fill="#1E293B"/><path d="M49 71 Q60 81 71 71" stroke="#5D4037" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+        giraffe: `<rect x="49" y="58" width="22" height="50" rx="8" fill="#F7DC6F"/><circle cx="56" cy="76" r="4.5" fill="#D35400"/><circle cx="65" cy="92" r="5" fill="#D35400"/><line x1="48" y1="24" x2="44" y2="12" stroke="#D35400" stroke-width="4" stroke-linecap="round"/><line x1="72" y1="24" x2="76" y2="12" stroke="#D35400" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="11" r="4" fill="#A04000"/><circle cx="76" cy="11" r="4" fill="#A04000"/><ellipse cx="60" cy="44" rx="22" ry="24" fill="#F9E79F"/><ellipse cx="60" cy="54" rx="15" ry="12" fill="#FDEBD0"/><circle cx="51" cy="38" r="3.8" fill="#1E293B"/><circle cx="69" cy="38" r="3.8" fill="#1E293B"/>`,
+        zebra: `<polygon points="36,36 42,14 54,32" fill="#1E293B"/><polygon points="84,36 78,14 66,32" fill="#1E293B"/><ellipse cx="60" cy="64" rx="30" ry="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><path d="M32 52 L46 56 M31 64 L46 65 M88 52 L74 56 M89 64 L74 65" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="78" rx="18" ry="14" fill="#94A3B8"/><circle cx="48" cy="54" r="4" fill="#1E293B"/><circle cx="72" cy="54" r="4" fill="#1E293B"/><path d="M53 82 Q60 87 67 82" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+        turtle: `<ellipse cx="36" cy="86" rx="10" ry="7" fill="#81C784"/><ellipse cx="84" cy="86" rx="10" ry="7" fill="#81C784"/><circle cx="96" cy="68" r="13" fill="#81C784"/><circle cx="100" cy="65" r="2.8" fill="#1E293B"/><path d="M22 76 C22 40 94 40 94 76 Z" fill="#2E7D32"/><path d="M32 74 C32 48 84 48 84 74 Z" fill="#4CAF50"/><polygon points="58,50 47,60 52,72 64,72 69,60" fill="#81C784"/><rect x="18" y="74" width="80" height="8" rx="4" fill="#AED581"/>`,
+        penguin: `<ellipse cx="44" cy="104" rx="12" ry="6" fill="#FF9800"/><ellipse cx="76" cy="104" rx="12" ry="6" fill="#FF9800"/><ellipse cx="26" cy="68" rx="9" ry="22" transform="rotate(18 26 68)" fill="#1E293B"/><ellipse cx="94" cy="68" rx="9" ry="22" transform="rotate(-18 94 68)" fill="#1E293B"/><ellipse cx="60" cy="64" rx="32" ry="40" fill="#1E293B"/><ellipse cx="60" cy="70" rx="22" ry="30" fill="#FFFFFF"/><circle cx="49" cy="46" r="4" fill="#1E293B"/><circle cx="71" cy="46" r="4" fill="#1E293B"/><path d="M52 53 L68 53 L60 63 Z" fill="#FFB300"/>`,
+        bee: `<ellipse cx="44" cy="36" rx="14" ry="18" transform="rotate(-20 44 36)" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2"/><ellipse cx="76" cy="36" rx="14" ry="18" transform="rotate(20 76 36)" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2"/><ellipse cx="60" cy="68" rx="30" ry="24" fill="#FACC15"/><path d="M44 48 L44 88 M60 44 L60 92 M76 48 L76 88" stroke="#1E293B" stroke-width="7"/><polygon points="28,68 16,64 16,72" fill="#1E293B"/><circle cx="80" cy="62" r="3.5" fill="#1E293B"/>`,
+
+        // --- FRUITS & VEGGIES (14) ---
+        apple: `<path d="M60 32 Q62 18 72 15" stroke="#6D4C41" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M62 24 C74 14 88 20 84 30 C76 34 65 30 62 24 Z" fill="#66BB6A"/><path d="M60 36 C42 26 22 40 24 68 C26 94 46 104 60 98 C74 104 94 94 96 68 C98 40 78 26 60 36 Z" fill="#EF4444"/><path d="M36 48 C32 56 32 68 36 74" stroke="#FCA5A5" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+        banana: `<path d="M26 84 C48 98 86 84 96 34 L90 28 C78 66 48 76 24 72 Z" fill="#FACC15" stroke="#EAB308" stroke-width="2" stroke-linejoin="round"/><path d="M24 72 C46 82 76 70 90 28 L84 26 C70 62 44 70 22 68 Z" fill="#FEF08A"/><rect x="88" y="22" width="7" height="8" rx="2" transform="rotate(25 88 22)" fill="#78350F"/>`,
+        orange: `<circle cx="60" cy="64" r="36" fill="#F97316"/><path d="M60 28 L60 18" stroke="#15803D" stroke-width="4" stroke-linecap="round"/><ellipse cx="70" cy="22" rx="11" ry="6" transform="rotate(-15 70 22)" fill="#22C55E"/><circle cx="46" cy="54" r="2.2" fill="#FED7AA"/><circle cx="54" cy="48" r="2.2" fill="#FED7AA"/><circle cx="42" cy="66" r="2.2" fill="#FED7AA"/>`,
+        strawberry: `<path d="M32 38 C32 24 88 24 88 38 C94 64 74 98 60 102 C46 98 26 64 32 38 Z" fill="#F43F5E"/><path d="M36 34 L48 22 L60 32 L72 22 L84 34 L72 42 L60 36 L48 42 Z" fill="#22C55E"/><circle cx="46" cy="52" r="2.3" fill="#FEF08A"/><circle cx="60" cy="50" r="2.3" fill="#FEF08A"/><circle cx="74" cy="52" r="2.3" fill="#FEF08A"/><circle cx="52" cy="68" r="2.3" fill="#FEF08A"/><circle cx="68" cy="68" r="2.3" fill="#FEF08A"/><circle cx="60" cy="84" r="2.3" fill="#FEF08A"/>`,
+        watermelon: `<path d="M16 44 C16 86 104 86 104 44 Z" fill="#16A34A"/><path d="M22 44 C22 79 98 79 98 44 Z" fill="#DCFCE7"/><path d="M26 44 C26 73 94 73 94 44 Z" fill="#F43F5E"/><ellipse cx="44" cy="54" rx="2.2" ry="3.5" fill="#1E293B"/><ellipse cx="60" cy="58" rx="2.2" ry="3.5" fill="#1E293B"/><ellipse cx="76" cy="54" rx="2.2" ry="3.5" fill="#1E293B"/>`,
+        grape: `<path d="M60 28 L60 14 Q72 14 78 22" stroke="#15803D" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="46" cy="42" r="12" fill="#9333EA"/><circle cx="74" cy="42" r="12" fill="#7E22CE"/><circle cx="60" cy="46" r="12" fill="#A855F7"/><circle cx="48" cy="62" r="12" fill="#7E22CE"/><circle cx="72" cy="62" r="12" fill="#9333EA"/><circle cx="60" cy="66" r="12" fill="#C084FC"/><circle cx="60" cy="86" r="12" fill="#9333EA"/>`,
+        pineapple: `<polygon points="60,12 48,36 72,36" fill="#16A34A"/><polygon points="40,18 44,38 56,36" fill="#22C55E"/><polygon points="80,18 76,38 64,36" fill="#22C55E"/><ellipse cx="60" cy="68" rx="26" ry="34" fill="#FACC15"/><path d="M42 52 L78 84 M78 52 L42 84 M46 42 L74 70 M74 42 L46 70" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>`,
+        mango: `<path d="M64 24 Q68 14 76 14" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="76" cy="22" rx="11" ry="5" transform="rotate(-15 76 22)" fill="#22C55E"/><path d="M60 26 C84 26 94 52 84 78 C74 100 44 102 34 86 C24 72 36 56 40 42 C44 30 50 26 60 26 Z" fill="#FBBF24"/><path d="M62 30 C80 32 88 50 80 72" stroke="#F97316" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.5"/>`,
+        carrot: `<path d="M78 36 C86 20 98 22 92 36 M82 40 C98 28 106 38 92 46 M72 32 C74 16 86 14 84 30" stroke="#22C55E" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M70 32 C84 34 90 48 82 58 L32 98 C26 102 20 96 24 90 L64 40 C66 34 68 32 70 32 Z" fill="#F97316"/><path d="M56 50 L66 58 M44 64 L52 70" stroke="#C2410C" stroke-width="3" stroke-linecap="round"/>`,
+        corn: `<path d="M36 98 C24 76 28 48 44 40 L48 98 Z" fill="#22C55E"/><path d="M84 98 C96 76 92 48 76 40 L72 98 Z" fill="#16A34A"/><ellipse cx="60" cy="58" rx="18" ry="38" fill="#FACC15"/><line x1="52" y1="26" x2="52" y2="90" stroke="#EAB308" stroke-width="2.5"/><line x1="60" y1="22" x2="60" y2="94" stroke="#EAB308" stroke-width="2.5"/><line x1="68" y1="26" x2="68" y2="90" stroke="#EAB308" stroke-width="2.5"/><line x1="44" y1="44" x2="76" y2="44" stroke="#EAB308" stroke-width="2.5"/><line x1="43" y1="58" x2="77" y2="58" stroke="#EAB308" stroke-width="2.5"/><line x1="44" y1="72" x2="76" y2="72" stroke="#EAB308" stroke-width="2.5"/>`,
+        broccoli: `<path d="M48 62 L52 102 L68 102 L72 62 Z" fill="#86EFAC"/><circle cx="38" cy="48" r="18" fill="#16A34A"/><circle cx="82" cy="48" r="18" fill="#15803D"/><circle cx="60" cy="36" r="22" fill="#22C55E"/><circle cx="52" cy="54" r="16" fill="#4ADE80"/><circle cx="68" cy="54" r="16" fill="#22C55E"/>`,
+        tomato: `<circle cx="60" cy="64" r="35" fill="#EF4444"/><path d="M60 32 L46 22 L54 36 L40 40 L56 42 L60 54 L64 42 L80 40 L66 36 L74 22 Z" fill="#16A34A"/><path d="M36 52 C34 60 35 68 39 74" stroke="#FCA5A5" stroke-width="4.5" stroke-linecap="round" fill="none"/>`,
+        cherry: `<path d="M42 64 Q48 34 68 20 Q76 38 80 64" stroke="#15803D" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="78" cy="24" rx="12" ry="6" transform="rotate(20 78 24)" fill="#22C55E"/><circle cx="40" cy="76" r="18" fill="#DC2626"/><circle cx="80" cy="76" r="18" fill="#EF4444"/><circle cx="34" cy="70" r="4" fill="#FCA5A5"/><circle cx="74" cy="70" r="4" fill="#FCA5A5"/>`,
+        avocado: `<path d="M60 20 C76 20 88 46 88 72 C88 92 76 102 60 102 C44 102 32 92 32 72 C32 46 44 20 60 20 Z" fill="#15803D"/><path d="M60 26 C73 26 82 48 82 72 C82 88 72 96 60 96 C48 96 38 88 38 72 C38 48 47 26 60 26 Z" fill="#BEF264"/><circle cx="60" cy="72" r="15" fill="#78350F"/><circle cx="55" cy="67" r="4" fill="#A16207"/>`,
+
+        // --- FOOD & DRINKS (12) ---
+        milk: `<polygon points="40,34 60,18 80,34 80,102 40,102" fill="#FFFFFF" stroke="#93C5FD" stroke-width="3" stroke-linejoin="round"/><rect x="40" y="54" width="40" height="34" fill="#38BDF8"/><circle cx="60" cy="71" r="10" fill="#FFFFFF"/>`,
+        bread: `<path d="M24 52 C18 36 34 24 60 24 C86 24 102 36 96 52 L92 94 C92 98 88 100 84 100 L36 100 C32 100 28 98 28 94 Z" fill="#D97706"/><path d="M30 52 C26 40 38 30 60 30 C82 30 94 40 90 52 L86 92 L34 92 Z" fill="#FDE68A"/>`,
+        egg: `<path d="M60 22 C82 22 98 46 96 72 C94 94 78 102 60 100 C40 98 22 88 24 64 C26 40 40 22 60 22 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/><circle cx="60" cy="64" r="18" fill="#FACC15"/><circle cx="54" cy="58" r="4" fill="#FEF08A"/>`,
+        cheese: `<polygon points="18,74 96,42 102,88 18,88" fill="#FACC15"/><polygon points="18,74 62,32 96,42" fill="#FEF08A"/><circle cx="44" cy="76" r="6" fill="#EAB308"/><circle cx="72" cy="74" r="7" fill="#EAB308"/><circle cx="88" cy="64" r="4.5" fill="#EAB308"/>`,
+        cake: `<rect x="57" y="16" width="6" height="18" rx="2" fill="#38BDF8"/><path d="M60 8 Q65 13 60 16 Q55 13 60 8 Z" fill="#F97316"/><rect x="26" y="34" width="68" height="28" rx="8" fill="#F472B6"/><rect x="20" y="60" width="80" height="36" rx="8" fill="#FDE68A"/><path d="M26 46 Q38 56 49 46 Q60 56 71 46 Q82 56 94 46" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+        ice_cream: `<polygon points="40,58 80,58 60,108" fill="#F59E0B"/><circle cx="46" cy="50" r="16" fill="#F472B6"/><circle cx="74" cy="50" r="16" fill="#38BDF8"/><circle cx="60" cy="34" r="18" fill="#FEF08A"/><circle cx="60" cy="14" r="5.5" fill="#EF4444"/>`,
+        pizza: `<path d="M22 34 C46 20 74 20 98 34 L60 104 Z" fill="#FACC15"/><path d="M18 32 C44 16 76 16 102 32 L96 42 C74 28 46 28 24 42 Z" fill="#D97706"/><circle cx="52" cy="48" r="7" fill="#EF4444"/><circle cx="72" cy="52" r="6.5" fill="#EF4444"/><circle cx="60" cy="72" r="7" fill="#EF4444"/>`,
+        rice: `<path d="M26 56 C26 32 94 32 94 56 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/><path d="M20 56 L100 56 C100 84 82 96 60 96 C38 96 20 84 20 56 Z" fill="#38BDF8"/><rect x="44" y="94" width="32" height="6" rx="3" fill="#0284C7"/>`,
+        cookie: `<circle cx="60" cy="60" r="38" fill="#D97706"/><circle cx="46" cy="46" r="5" fill="#451A03"/><circle cx="72" cy="44" r="4.5" fill="#451A03"/><circle cx="60" cy="62" r="5.5" fill="#451A03"/><circle cx="44" cy="72" r="4.5" fill="#451A03"/><circle cx="74" cy="72" r="5" fill="#451A03"/>`,
+        juice: `<rect x="38" y="34" width="44" height="66" rx="8" fill="#F97316" stroke="#FED7AA" stroke-width="3"/><path d="M66 34 L76 14 L86 16" stroke="#EF4444" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="38" cy="34" r="14" fill="#FACC15" stroke="#F97316" stroke-width="3"/>`,
+        honey: `<rect x="42" y="24" width="36" height="12" rx="4" fill="#EF4444"/><path d="M34 36 L86 36 C94 52 94 84 82 98 L38 98 C26 84 26 52 34 36 Z" fill="#F59E0B"/><path d="M34 36 L86 36 L86 48 Q74 58 64 46 Q54 58 44 46 Q38 54 34 46 Z" fill="#FEF08A"/>`,
+        donut: `<circle cx="60" cy="60" r="38" fill="#D97706"/><path d="M24 56 C24 34 96 34 96 56 C96 68 86 64 78 68 C70 72 66 64 60 66 C52 68 46 62 38 66 C30 70 24 64 24 56 Z" fill="#F472B6"/><circle cx="60" cy="60" r="13" fill="#E6F6FF"/><line x1="42" y1="38" x2="48" y2="42" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/><line x1="72" y1="38" x2="66" y2="42" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/><line x1="58" y1="32" x2="62" y2="36" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>`,
+
+        // --- VEHICLES (12) ---
+        car: `<path d="M26 62 L38 38 C41 34 45 32 50 32 L72 32 C77 32 81 34 84 38 L96 62 Z" fill="#EF4444"/><path d="M36 58 L44 40 L58 40 L58 58 Z" fill="#BAE6FD"/><path d="M63 58 L63 40 L78 40 L86 58 Z" fill="#BAE6FD"/><rect x="14" y="58" width="92" height="24" rx="10" fill="#DC2626"/><circle cx="36" cy="84" r="13" fill="#1E293B"/><circle cx="36" cy="84" r="6" fill="#CBD5E1"/><circle cx="84" cy="84" r="13" fill="#1E293B"/><circle cx="84" cy="84" r="6" fill="#CBD5E1"/>`,
+        bus: `<rect x="14" y="34" width="92" height="50" rx="10" fill="#FACC15" stroke="#EAB308" stroke-width="2"/><rect x="22" y="42" width="16" height="16" rx="3" fill="#BAE6FD"/><rect x="43" y="42" width="16" height="16" rx="3" fill="#BAE6FD"/><rect x="64" y="42" width="16" height="16" rx="3" fill="#BAE6FD"/><rect x="85" y="42" width="14" height="26" rx="3" fill="#BAE6FD"/><circle cx="34" cy="86" r="11" fill="#1E293B"/><circle cx="34" cy="86" r="5" fill="#CBD5E1"/><circle cx="84" cy="86" r="11" fill="#1E293B"/><circle cx="84" cy="86" r="5" fill="#CBD5E1"/>`,
+        train: `<rect x="24" y="26" width="12" height="18" rx="2" fill="#334155"/><circle cx="28" cy="18" r="5" fill="#CBD5E1"/><rect x="54" y="34" width="46" height="48" rx="6" fill="#3B82F6"/><rect x="64" y="42" width="24" height="18" rx="3" fill="#FEF08A"/><rect x="18" y="48" width="42" height="34" rx="5" fill="#EF4444"/><rect x="12" y="78" width="94" height="8" rx="4" fill="#1E293B"/><circle cx="32" cy="90" r="10" fill="#FACC15" stroke="#1E293B" stroke-width="3"/><circle cx="58" cy="90" r="10" fill="#FACC15" stroke="#1E293B" stroke-width="3"/><circle cx="84" cy="90" r="10" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>`,
+        airplane: `<polygon points="48,54 34,24 48,24 68,54" fill="#3B82F6"/><polygon points="22,52 14,34 26,34 36,52" fill="#EF4444"/><path d="M18 58 C18 50 28 48 44 48 L88 48 C102 48 110 54 110 60 C110 66 102 70 88 70 L32 70 C22 70 18 64 18 58 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2.5"/><polygon points="52,66 38,94 50,94 72,66" fill="#2563EB"/>`,
+        ship: `<rect x="44" y="32" width="32" height="22" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/><rect x="54" y="18" width="12" height="14" fill="#EF4444"/><path d="M14 54 L106 54 L92 84 L28 84 Z" fill="#1E3A8A"/><path d="M10 88 Q28 82 46 88 T82 88 T112 88" stroke="#38BDF8" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+        bicycle: `<circle cx="30" cy="78" r="19" fill="none" stroke="#1E293B" stroke-width="5"/><circle cx="90" cy="78" r="19" fill="none" stroke="#1E293B" stroke-width="5"/><path d="M30 78 L54 78 L72 52 L44 52 Z" fill="none" stroke="#10B981" stroke-width="5" stroke-linejoin="round"/><line x1="54" y1="78" x2="42" y2="42" stroke="#10B981" stroke-width="5" stroke-linecap="round"/><line x1="90" y1="78" x2="70" y2="38" stroke="#10B981" stroke-width="5" stroke-linecap="round"/><line x1="35" y1="42" x2="49" y2="42" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>`,
+        rocket: `<path d="M50 86 L60 110 L70 86 Z" fill="#F97316"/><polygon points="38,68 22,88 40,84" fill="#EF4444"/><polygon points="82,68 98,88 80,84" fill="#EF4444"/><path d="M60 14 C78 32 82 62 76 86 L44 86 C38 62 42 32 60 14 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/><path d="M60 14 C69 23 74 32 76 38 L44 38 C46 32 51 23 60 14 Z" fill="#EF4444"/><circle cx="60" cy="56" r="11" fill="#38BDF8" stroke="#64748B" stroke-width="3"/>`,
+        helicopter: `<line x1="20" y1="30" x2="104" y2="30" stroke="#334155" stroke-width="5" stroke-linecap="round"/><line x1="62" y1="30" x2="62" y2="44" stroke="#475569" stroke-width="5"/><path d="M44 58 L16 54 L14 44 L22 44 L24 52 L44 52 Z" fill="#8B5CF6"/><ellipse cx="66" cy="60" rx="28" ry="20" fill="#8B5CF6"/><path d="M68 44 C82 44 92 52 92 62 L68 62 Z" fill="#BAE6FD"/><line x1="46" y1="86" x2="88" y2="86" stroke="#334155" stroke-width="4" stroke-linecap="round"/>`,
+        motorcycle: `<circle cx="30" cy="80" r="17" fill="none" stroke="#1E293B" stroke-width="6"/><circle cx="90" cy="80" r="17" fill="none" stroke="#1E293B" stroke-width="6"/><path d="M30 80 L52 54 L76 54 L90 80" fill="none" stroke="#F97316" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="48" width="26" height="10" rx="5" fill="#1E293B"/><line x1="72" y1="40" x2="82" y2="40" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>`,
+        fire_truck: `<rect x="52" y="22" width="12" height="8" rx="3" fill="#38BDF8"/><rect x="16" y="34" width="88" height="46" rx="8" fill="#EF4444"/><rect x="76" y="42" width="20" height="18" rx="3" fill="#BAE6FD"/><line x1="22" y1="28" x2="72" y2="28" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/><circle cx="34" cy="84" r="12" fill="#1E293B"/><circle cx="84" cy="84" r="12" fill="#1E293B"/>`,
+        submarine: `<path d="M52 44 L52 28 L66 28" fill="none" stroke="#EAB308" stroke-width="6" stroke-linecap="round"/><rect x="42" y="38" width="28" height="16" rx="6" fill="#FACC15"/><ellipse cx="60" cy="68" rx="40" ry="20" fill="#FACC15" stroke="#EAB308" stroke-width="2"/><circle cx="44" cy="68" r="6" fill="#BAE6FD"/><circle cx="62" cy="68" r="6" fill="#BAE6FD"/><circle cx="80" cy="68" r="6" fill="#BAE6FD"/>`,
+        hot_air_balloon: `<path d="M60 12 C86 12 96 34 86 58 L70 76 L50 76 L34 58 C24 34 34 12 60 12 Z" fill="#F43F5E"/><path d="M60 12 C72 12 76 34 68 58 L64 76 L56 76 L52 58 C44 34 48 12 60 12 Z" fill="#FACC15"/><rect x="48" y="86" width="24" height="18" rx="4" fill="#92400E"/><line x1="52" y1="76" x2="52" y2="86" stroke="#78350F" stroke-width="2.5"/><line x1="68" y1="76" x2="68" y2="86" stroke="#78350F" stroke-width="2.5"/>`,
+
+        // --- NATURE & WEATHER (12) ---
+        sun: `<g stroke="#F59E0B" stroke-width="6" stroke-linecap="round"><line x1="60" y1="12" x2="60" y2="24"/><line x1="60" y1="96" x2="60" y2="108"/><line x1="12" y1="60" x2="24" y2="60"/><line x1="96" y1="60" x2="108" y2="60"/><line x1="26" y1="26" x2="35" y2="35"/><line x1="85" y1="85" x2="94" y2="94"/><line x1="94" y1="26" x2="85" y2="35"/><line x1="35" y1="85" x2="26" y2="94"/></g><circle cx="60" cy="60" r="28" fill="#FACC15" stroke="#F59E0B" stroke-width="3"/>`,
+        moon: `<path d="M74 20 C46 22 26 46 30 74 C34 96 56 108 80 102 C58 96 46 76 50 54 C53 38 62 27 74 20 Z" fill="#FDE047" stroke="#EAB308" stroke-width="3" stroke-linejoin="round"/><circle cx="84" cy="36" r="3.5" fill="#FACC15"/><circle cx="94" cy="56" r="2.5" fill="#FACC15"/>`,
+        star: `<polygon points="60,14 74,43 106,48 83,70 88,102 60,87 32,102 37,70 14,48 46,43" fill="#FACC15" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round"/>`,
+        cloud: `<path d="M34 84 L88 84 C100 84 108 75 108 64 C108 54 100 46 90 45 C87 31 74 22 60 22 C44 22 31 33 29 48 C19 50 12 58 12 68 C12 77 21 84 34 84 Z" fill="#FFFFFF" stroke="#93C5FD" stroke-width="3.5" stroke-linejoin="round"/>`,
+        rain: `<path d="M34 64 L88 64 C98 64 104 56 104 48 C104 40 98 33 88 32 C85 20 74 14 60 14 C46 14 35 22 33 34 C24 36 18 42 18 50 C18 58 25 64 34 64 Z" fill="#94A3B8"/><line x1="40" y1="74" x2="34" y2="94" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="74" x2="54" y2="94" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/><line x1="80" y1="74" x2="74" y2="94" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>`,
+        rainbow: `<path d="M16 84 A44 44 0 0 1 104 84" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round"/><path d="M24 84 A36 36 0 0 1 96 84" fill="none" stroke="#F97316" stroke-width="8" stroke-linecap="round"/><path d="M32 84 A28 28 0 0 1 88 84" fill="none" stroke="#FACC15" stroke-width="8" stroke-linecap="round"/><path d="M40 84 A20 20 0 0 1 80 84" fill="none" stroke="#22C55E" stroke-width="8" stroke-linecap="round"/><path d="M48 84 A12 12 0 0 1 72 84" fill="none" stroke="#3B82F6" stroke-width="8" stroke-linecap="round"/><circle cx="22" cy="86" r="11" fill="#FFFFFF"/><circle cx="98" cy="86" r="11" fill="#FFFFFF"/>`,
+        tree: `<rect x="51" y="68" width="18" height="38" rx="4" fill="#8D6E63"/><circle cx="42" cy="56" r="22" fill="#22C55E"/><circle cx="78" cy="56" r="22" fill="#16A34A"/><circle cx="60" cy="36" r="26" fill="#4ADE80"/>`,
+        flower: `<line x1="60" y1="62" x2="60" y2="108" stroke="#16A34A" stroke-width="6" stroke-linecap="round"/><ellipse cx="46" cy="86" rx="12" ry="6" transform="rotate(-25 46 86)" fill="#22C55E"/><circle cx="60" cy="26" r="14" fill="#F472B6"/><circle cx="80" cy="42" r="14" fill="#F472B6"/><circle cx="72" cy="64" r="14" fill="#F472B6"/><circle cx="48" cy="64" r="14" fill="#F472B6"/><circle cx="40" cy="42" r="14" fill="#F472B6"/><circle cx="60" cy="48" r="14" fill="#FACC15"/>`,
+        mountain: `<polygon points="44,98 82,36 112,98" fill="#475569"/><polygon points="82,36 70,56 82,58 94,56" fill="#FFFFFF"/><polygon points="10,98 50,28 90,98" fill="#64748B"/><polygon points="50,28 36,53 50,55 64,53" fill="#FFFFFF"/>`,
+        ocean: `<rect x="14" y="48" width="92" height="54" rx="16" fill="#0284C7"/><path d="M14 54 Q32 42 50 54 T86 54 T106 54" stroke="#38BDF8" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M22 74 Q40 64 58 74 T94 74" stroke="#BAE6FD" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+        volcano: `<polygon points="16,100 44,44 76,44 104,100" fill="#57534E"/><path d="M44 44 L52 62 L60 48 L68 64 L76 44 Z" fill="#F97316"/><circle cx="52" cy="28" r="7" fill="#EF4444"/><circle cx="68" cy="22" r="8" fill="#FACC15"/>`,
+        snowflake: `<g stroke="#38BDF8" stroke-width="6" stroke-linecap="round"><line x1="60" y1="14" x2="60" y2="106"/><line x1="20" y1="37" x2="100" y2="83"/><line x1="100" y1="37" x2="20" y2="83"/><line x1="50" y1="24" x2="60" y2="34"/><line x1="70" y1="24" x2="60" y2="34"/><line x1="50" y1="96" x2="60" y2="86"/><line x1="70" y1="96" x2="60" y2="86"/></g>`,
+
+        // --- BODY PARTS (10) ---
+        eye: `<path d="M14 60 Q60 22 106 60 Q60 98 14 60 Z" fill="#FFFFFF" stroke="#334155" stroke-width="4"/><circle cx="60" cy="60" r="20" fill="#3B82F6"/><circle cx="60" cy="60" r="10" fill="#1E293B"/><circle cx="54" cy="54" r="4" fill="#FFFFFF"/>`,
+        ear: `<path d="M44 26 C72 16 92 38 86 68 C82 88 66 102 52 98 C42 94 40 82 48 76" fill="#FDBA74" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/><path d="M54 42 C68 38 74 52 68 68" fill="none" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>`,
+        nose: `<path d="M60 24 L46 72 C42 82 50 90 60 88 C70 90 78 82 74 72 L64 46" fill="#FDBA74" stroke="#EA580C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+        mouth: `<path d="M22 56 Q42 40 60 50 Q78 40 98 56 Q78 88 60 88 Q42 88 22 56 Z" fill="#F43F5E"/><path d="M26 56 Q60 66 94 56" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+        hand: `<rect x="36" y="54" width="48" height="44" rx="18" fill="#FDBA74"/><rect x="38" y="24" width="9" height="36" rx="4.5" fill="#FDBA74"/><rect x="50" y="18" width="9" height="40" rx="4.5" fill="#FDBA74"/><rect x="62" y="20" width="9" height="38" rx="4.5" fill="#FDBA74"/><rect x="74" y="28" width="9" height="32" rx="4.5" fill="#FDBA74"/><rect x="22" y="58" width="22" height="10" rx="5" transform="rotate(-25 22 58)" fill="#FDBA74"/>`,
+        foot: `<path d="M46 20 L68 20 L74 72 C76 88 66 100 50 100 C36 100 30 90 36 78 L46 56 Z" fill="#FDBA74"/><circle cx="36" cy="76" r="4" fill="#FB923C"/><circle cx="43" cy="72" r="3.5" fill="#FB923C"/><circle cx="50" cy="70" r="3.5" fill="#FB923C"/>`,
+        hair: `<path d="M28 66 C24 34 44 18 60 18 C76 18 96 34 92 66 C86 52 74 44 60 44 C46 44 34 52 28 66 Z" fill="#78350F"/><circle cx="60" cy="68" r="26" fill="#FDE68A"/><circle cx="50" cy="66" r="3.5" fill="#1E293B"/><circle cx="70" cy="66" r="3.5" fill="#1E293B"/><path d="M53 76 Q60 82 67 76" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+        tooth: `<path d="M32 32 C32 20 50 20 60 28 C70 20 88 20 88 32 C92 54 84 96 72 96 C66 96 64 74 60 74 C56 74 54 96 48 96 C36 96 28 54 32 32 Z" fill="#FFFFFF" stroke="#93C5FD" stroke-width="4"/>`,
+        heart: `<path d="M60 100 C60 100 18 72 18 42 C18 26 30 18 43 18 C52 18 58 24 60 30 C62 24 68 18 77 18 C90 18 102 26 102 42 C102 72 60 100 60 100 Z" fill="#EF4444"/>`,
+        finger: `<rect x="48" y="20" width="24" height="76" rx="12" fill="#FDBA74" stroke="#FB923C" stroke-width="3"/><rect x="53" y="26" width="14" height="14" rx="6" fill="#FED7AA"/>`,
+
+        // --- CLOTHES (10) ---
+        shirt: `<path d="M40 24 L80 24 L104 42 L92 58 L78 48 L78 96 L42 96 L42 48 L28 58 L16 42 Z" fill="#3B82F6"/><path d="M48 24 Q60 36 72 24" fill="none" stroke="#1D4ED8" stroke-width="4"/>`,
+        pants: `<path d="M34 22 L86 22 L92 98 L68 98 L60 56 L52 98 L28 98 Z" fill="#2563EB"/><line x1="34" y1="34" x2="86" y2="34" stroke="#1E3A8A" stroke-width="4"/>`,
+        dress: `<path d="M44 22 L76 22 L72 48 L96 96 L24 96 L48 48 Z" fill="#F472B6"/><rect x="46" y="46" width="28" height="7" rx="3" fill="#DB2777"/>`,
+        shoes: `<path d="M22 52 L48 52 L56 72 L96 76 C102 78 104 88 96 92 L22 92 Z" fill="#EF4444"/><rect x="18" y="86" width="84" height="8" rx="4" fill="#FFFFFF"/>`,
+        hat: `<ellipse cx="60" cy="78" rx="46" ry="12" fill="#F59E0B"/><path d="M32 76 C32 42 88 42 88 76 Z" fill="#FACC15"/><rect x="32" y="64" width="56" height="8" fill="#EF4444"/>`,
+        socks: `<path d="M44 20 L74 20 L74 68 C74 84 62 94 42 94 L32 94 C22 94 22 78 32 76 L44 74 Z" fill="#6BCB77"/><rect x="44" y="28" width="30" height="8" fill="#FACC15"/><rect x="44" y="42" width="30" height="8" fill="#FF6B6B"/>`,
+        glasses: `<circle cx="36" cy="62" r="20" fill="#E0F2FE" stroke="#EF4444" stroke-width="6"/><circle cx="84" cy="62" r="20" fill="#E0F2FE" stroke="#EF4444" stroke-width="6"/><path d="M56 60 Q60 55 64 60" stroke="#EF4444" stroke-width="6" stroke-linecap="round" fill="none"/>`,
+        jacket: `<path d="M38 24 L82 24 L104 44 L92 60 L80 50 L80 96 L40 96 L40 50 L28 60 L16 44 Z" fill="#F97316"/><line x1="60" y1="24" x2="60" y2="96" stroke="#1E293B" stroke-width="4"/>`,
+        crown: `<polygon points="20,84 20,36 42,58 60,28 78,58 100,36 100,84" fill="#FACC15" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="64" r="6" fill="#EF4444"/><circle cx="36" cy="68" r="5" fill="#3B82F6"/><circle cx="84" cy="68" r="5" fill="#22C55E"/>`,
+        umbrella: `<path d="M60 18 L60 92 C60 102 46 102 46 92" fill="none" stroke="#78350F" stroke-width="5" stroke-linecap="round"/><path d="M16 62 C16 32 104 32 104 62 Q90 54 76 62 Q60 54 44 62 Q30 54 16 62 Z" fill="#8B5CF6"/>`,
+
+        // --- SHAPES & COLORS (12) ---
+        circle: `<circle cx="60" cy="60" r="42" fill="#38BDF8" stroke="#0284C7" stroke-width="4"/>`,
+        square: `<rect x="22" y="22" width="76" height="76" rx="8" fill="#F97316" stroke="#C2410C" stroke-width="4"/>`,
+        triangle: `<polygon points="60,18 104,96 16,96" fill="#FACC15" stroke="#CA8A04" stroke-width="4" stroke-linejoin="round"/>`,
+        star_shape: `<polygon points="60,14 74,43 106,48 83,70 88,102 60,87 32,102 37,70 14,48 46,43" fill="#A855F7" stroke="#7E22CE" stroke-width="4" stroke-linejoin="round"/>`,
+        heart_shape: `<path d="M60 100 C60 100 18 72 18 42 C18 26 30 18 43 18 C52 18 58 24 60 30 C62 24 68 18 77 18 C90 18 102 26 102 42 C102 72 60 100 60 100 Z" fill="#F43F5E" stroke="#BE123C" stroke-width="4"/>`,
+        diamond: `<polygon points="60,14 102,60 60,106 18,60" fill="#10B981" stroke="#047857" stroke-width="4" stroke-linejoin="round"/>`,
+        red: `<path d="M60 18 C60 18 26 56 26 76 C26 95 41 106 60 106 C79 106 94 95 94 76 C94 56 60 18 60 18 Z" fill="#EF4444"/><circle cx="46" cy="72" r="6" fill="#FCA5A5" opacity="0.6"/>`,
+        blue: `<path d="M60 18 C60 18 26 56 26 76 C26 95 41 106 60 106 C79 106 94 95 94 76 C94 56 60 18 60 18 Z" fill="#3B82F6"/><circle cx="46" cy="72" r="6" fill="#93C5FD" opacity="0.6"/>`,
+        yellow: `<path d="M60 18 C60 18 26 56 26 76 C26 95 41 106 60 106 C79 106 94 95 94 76 C94 56 60 18 60 18 Z" fill="#FACC15"/><circle cx="46" cy="72" r="6" fill="#FEF08A" opacity="0.8"/>`,
+        green: `<path d="M60 18 C60 18 26 56 26 76 C26 95 41 106 60 106 C79 106 94 95 94 76 C94 56 60 18 60 18 Z" fill="#22C55E"/><circle cx="46" cy="72" r="6" fill="#86EFAC" opacity="0.6"/>`,
+        purple: `<path d="M60 18 C60 18 26 56 26 76 C26 95 41 106 60 106 C79 106 94 95 94 76 C94 56 60 18 60 18 Z" fill="#9333EA"/><circle cx="46" cy="72" r="6" fill="#D8B4FE" opacity="0.6"/>`,
+        pink: `<path d="M60 18 C60 18 26 56 26 76 C26 95 41 106 60 106 C79 106 94 95 94 76 C94 56 60 18 60 18 Z" fill="#EC4899"/><circle cx="46" cy="72" r="6" fill="#FBCFE8" opacity="0.7"/>`,
+
+        // --- HOME & SCHOOL (12) ---
+        book: `<rect x="24" y="20" width="72" height="82" rx="8" fill="#2563EB"/><rect x="32" y="20" width="62" height="74" rx="6" fill="#3B82F6"/><rect x="28" y="90" width="66" height="10" rx="4" fill="#F8FAFC"/><rect x="44" y="34" width="38" height="22" rx="4" fill="#FACC15"/>`,
+        pencil: `<g transform="rotate(45 60 60)"><rect x="48" y="16" width="24" height="16" rx="4" fill="#F472B6"/><rect x="48" y="30" width="24" height="8" fill="#CBD5E1"/><rect x="48" y="38" width="24" height="48" fill="#FACC15"/><polygon points="48,86 72,86 60,108" fill="#FDE68A"/><polygon points="56,100 64,100 60,108" fill="#1E293B"/></g>`,
+        clock: `<circle cx="60" cy="60" r="44" fill="#38BDF8" stroke="#0284C7" stroke-width="4"/><circle cx="60" cy="60" r="35" fill="#FFFFFF"/><line x1="60" y1="60" x2="60" y2="36" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/><line x1="60" y1="60" x2="78" y2="60" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="4.5" fill="#1E293B"/>`,
+        house: `<polygon points="60,18 14,56 106,56" fill="#EF4444"/><rect x="26" y="54" width="68" height="48" rx="4" fill="#FEF08A"/><rect x="50" y="68" width="20" height="34" rx="3" fill="#92400E"/><rect x="32" y="64" width="14" height="14" rx="2" fill="#38BDF8"/>`,
+        chair: `<rect x="34" y="20" width="52" height="36" rx="6" fill="#D97706"/><rect x="28" y="56" width="64" height="12" rx="4" fill="#B45309"/><line x1="36" y1="68" x2="36" y2="102" stroke="#78350F" stroke-width="7" stroke-linecap="round"/><line x1="84" y1="68" x2="84" y2="102" stroke="#78350F" stroke-width="7" stroke-linecap="round"/>`,
+        table: `<rect x="16" y="44" width="88" height="14" rx="5" fill="#D97706"/><line x1="28" y1="58" x2="28" y2="98" stroke="#92400E" stroke-width="8" stroke-linecap="round"/><line x1="92" y1="58" x2="92" y2="98" stroke="#92400E" stroke-width="8" stroke-linecap="round"/>`,
+        bed: `<rect x="18" y="34" width="12" height="68" rx="4" fill="#92400E"/><rect x="90" y="52" width="12" height="50" rx="4" fill="#92400E"/><rect x="28" y="64" width="64" height="22" rx="4" fill="#38BDF8"/><rect x="32" y="48" width="22" height="14" rx="6" fill="#FFFFFF"/>`,
+        lamp: `<polygon points="36,24 84,24 98,58 22,58" fill="#FACC15"/><line x1="60" y1="58" x2="60" y2="92" stroke="#475569" stroke-width="6"/><rect x="38" y="90" width="44" height="10" rx="5" fill="#334155"/>`,
+        backpack: `<path d="M46 26 C46 14 74 14 74 26" fill="none" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/><rect x="28" y="28" width="64" height="74" rx="22" fill="#EF4444"/><rect x="36" y="62" width="48" height="32" rx="10" fill="#FACC15"/>`,
+        scissors: `<circle cx="38" cy="84" r="14" fill="none" stroke="#EF4444" stroke-width="6"/><circle cx="82" cy="84" r="14" fill="none" stroke="#EF4444" stroke-width="6"/><line x1="46" y1="72" x2="78" y2="20" stroke="#94A3B8" stroke-width="7" stroke-linecap="round"/><line x1="74" y1="72" x2="42" y2="20" stroke="#CBD5E1" stroke-width="7" stroke-linecap="round"/>`,
+        globe: `<circle cx="60" cy="54" r="34" fill="#38BDF8"/><path d="M42 36 Q56 44 48 62 Q40 74 52 82 M72 34 Q64 52 78 64" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round"/><path d="M36 96 L84 96 M60 88 L60 96" stroke="#78350F" stroke-width="6" stroke-linecap="round"/>`,
+        key: `<circle cx="42" cy="44" r="20" fill="none" stroke="#FACC15" stroke-width="8"/><line x1="56" y1="58" x2="94" y2="96" stroke="#FACC15" stroke-width="8" stroke-linecap="round"/><line x1="78" y1="80" x2="88" y2="70" stroke="#FACC15" stroke-width="7" stroke-linecap="round"/><line x1="88" y1="90" x2="98" y2="80" stroke="#FACC15" stroke-width="7" stroke-linecap="round"/>`,
+
+        // --- MUSIC & TOYS (10) ---
+        ball: `<circle cx="60" cy="60" r="42" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/><polygon points="60,44 74,54 68,70 52,70 46,54" fill="#1E293B"/><polygon points="60,18 70,26 50,26" fill="#1E293B"/><polygon points="22,48 32,42 30,58" fill="#1E293B"/><polygon points="98,48 88,42 90,58" fill="#1E293B"/>`,
+        teddy_bear: `<circle cx="34" cy="34" r="12" fill="#B45309"/><circle cx="86" cy="34" r="12" fill="#B45309"/><circle cx="60" cy="52" r="26" fill="#D97706"/><ellipse cx="60" cy="88" rx="26" ry="20" fill="#B45309"/><ellipse cx="60" cy="58" rx="12" ry="9" fill="#FEF3C7"/><circle cx="51" cy="46" r="3.5" fill="#1E293B"/><circle cx="69" cy="46" r="3.5" fill="#1E293B"/><circle cx="60" cy="55" r="4" fill="#1E293B"/>`,
+        robot: `<line x1="60" y1="12" x2="60" y2="26" stroke="#64748B" stroke-width="4"/><circle cx="60" cy="12" r="5" fill="#EF4444"/><rect x="30" y="26" width="60" height="44" rx="10" fill="#94A3B8"/><circle cx="46" cy="46" r="7" fill="#FACC15"/><circle cx="74" cy="46" r="7" fill="#FACC15"/><rect x="44" y="58" width="32" height="5" rx="2" fill="#1E293B"/><rect x="36" y="74" width="48" height="28" rx="6" fill="#38BDF8"/>`,
+        kite: `<polygon points="60,14 96,52 60,92 24,52" fill="#F43F5E"/><polygon points="60,14 96,52 60,52" fill="#FACC15"/><polygon points="60,92 24,52 60,52" fill="#38BDF8"/><path d="M60 92 Q52 104 64 112" fill="none" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>`,
+        guitar: `<g transform="rotate(35 60 60)"><rect x="54" y="12" width="12" height="48" rx="3" fill="#92400E"/><circle cx="60" cy="68" r="20" fill="#F59E0B"/><circle cx="60" cy="86" r="24" fill="#F59E0B"/><circle cx="60" cy="72" r="9" fill="#451A03"/></g>`,
+        drum: `<rect x="24" y="42" width="72" height="48" rx="8" fill="#EF4444"/><ellipse cx="60" cy="42" rx="36" ry="12" fill="#FEF08A" stroke="#D97706" stroke-width="3"/><line x1="28" y1="22" x2="54" y2="40" stroke="#78350F" stroke-width="4" stroke-linecap="round"/><line x1="92" y1="22" x2="66" y2="40" stroke="#78350F" stroke-width="4" stroke-linecap="round"/>`,
+        piano: `<rect x="18" y="34" width="84" height="54" rx="8" fill="#1E293B"/><rect x="24" y="48" width="13" height="34" rx="2" fill="#FFFFFF"/><rect x="39" y="48" width="13" height="34" rx="2" fill="#FFFFFF"/><rect x="54" y="48" width="13" height="34" rx="2" fill="#FFFFFF"/><rect x="69" y="48" width="13" height="34" rx="2" fill="#FFFFFF"/><rect x="84" y="48" width="12" height="34" rx="2" fill="#FFFFFF"/><rect x="33" y="48" width="8" height="20" fill="#1E293B"/><rect x="48" y="48" width="8" height="20" fill="#1E293B"/><rect x="78" y="48" width="8" height="20" fill="#1E293B"/>`,
+        puzzle: `<rect x="24" y="24" width="36" height="36" rx="4" fill="#3B82F6"/><rect x="60" y="24" width="36" height="36" rx="4" fill="#FACC15"/><rect x="24" y="60" width="36" height="36" rx="4" fill="#22C55E"/><rect x="60" y="60" width="36" height="36" rx="4" fill="#EF4444"/><circle cx="60" cy="42" r="7" fill="#3B82F6"/><circle cx="78" cy="60" r="7" fill="#FACC15"/><circle cx="42" cy="60" r="7" fill="#22C55E"/>`,
+        doll: `<circle cx="60" cy="42" r="20" fill="#FDE68A"/><path d="M40 38 C40 20 80 20 80 38" fill="#78350F"/><polygon points="60,22 48,14 48,28" fill="#F43F5E"/><polygon points="60,22 72,14 72,28" fill="#F43F5E"/><polygon points="44,62 76,62 86,100 34,100" fill="#EC4899"/><circle cx="53" cy="42" r="3" fill="#1E293B"/><circle cx="67" cy="42" r="3" fill="#1E293B"/>`,
+        blocks: `<rect x="22" y="60" width="36" height="36" rx="6" fill="#EF4444"/><rect x="62" y="60" width="36" height="36" rx="6" fill="#3B82F6"/><rect x="42" y="22" width="36" height="36" rx="6" fill="#FACC15"/><text x="60" y="47" text-anchor="middle" font-size="22" font-weight="900" fill="#1E293B">A</text><text x="40" y="85" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">B</text><text x="80" y="85" text-anchor="middle" font-size="22" font-weight="900" fill="#FFFFFF">C</text>`
+      };
+
+      const inner = shapes[id] || `<circle cx="60" cy="60" r="36" fill="#38BDF8"/>`;
+      return `<svg viewBox="0 0 120 120" class="w-full h-full">${inner}</svg>`;
+    }
+
+    // Daftar 12 Stiker / Lencana Gamifikasi
+    const STICKERS = [
+      { id: 's1', stars: 3, title: 'Penjelajah Pemula', icon: '🐣' },
+      { id: 's2', stars: 8, title: 'Sahabat Hewan', icon: '🦁' },
+      { id: 's3', stars: 15, title: 'Pecinta Buah', icon: '🍓' },
+      { id: 's4', stars: 22, title: 'Koki Cilik', icon: '🍕' },
+      { id: 's5', stars: 30, title: 'Kapten Roket', icon: '🚀' },
+      { id: 's6', stars: 40, title: 'Pelangi Ceria', icon: '🌈' },
+      { id: 's7', stars: 50, title: 'Anak Sehat', icon: '💪' },
+      { id: 's8', stars: 62, title: 'Perancang Mode', icon: '👑' },
+      { id: 's9', stars: 75, title: 'Pelukis Warna', icon: '🎨' },
+      { id: 's10', stars: 90, title: 'Bintang Kelas', icon: '🎒' },
+      { id: 's11', stars: 110, title: 'Musisi Cilik', icon: '🎸' },
+      { id: 's12', stars: 130, title: 'Master 120 Kata', icon: '🏆' }
+    ];
+
+    // =========================================================================
+    // 4. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'kidsVocabExplorer_120_v2';
+    const DEFAULT_SETTINGS = {
+      appName: 'KidsVocab Explorer',
+      appSubtitle: '120 Kosakata Bahasa Inggris Bergambar!',
+      kidName: '',
+      mascot: 'star',
+      speechRate: 1.0,
+      autoSpeak: true,
+      voiceURI: '',
+      theme: 'sky',
+      showPhonetic: true,
+      showQuizHint: true,
+      memoryPairs: 6
+    };
+
+    const MASCOT_OPTIONS = [
+      { id: 'star', label: 'Bintang', icon: '⭐', bg: 'from-sunYellow to-amber-400 border-amber-500' },
+      { id: 'lion', label: 'Singa', icon: '🦁', bg: 'from-amber-400 to-orange-400 border-orange-600' },
+      { id: 'rocket', label: 'Roket', icon: '🚀', bg: 'from-sky-400 to-blue-500 border-blue-700' },
+      { id: 'robot', label: 'Robot', icon: '🤖', bg: 'from-purple-400 to-indigo-500 border-indigo-700' },
+      { id: 'rainbow', label: 'Pelangi', icon: '🌈', bg: 'from-pink-400 to-rose-400 border-rose-600' }
+    ];
+
+    const THEME_OPTIONS = [
+      { id: 'sky', name: 'Biru Langit', swatch: 'bg-sky-200 border-sky-400', bgColor: '#E6F6FF' },
+      { id: 'sun', name: 'Kuning Hangat', swatch: 'bg-amber-200 border-amber-400', bgColor: '#FEF9E7' },
+      { id: 'mint', name: 'Hijau Segar', swatch: 'bg-emerald-200 border-emerald-400', bgColor: '#ECFDF5' },
+      { id: 'lavender', name: 'Ungu Lembut', swatch: 'bg-purple-200 border-purple-400', bgColor: '#F5F3FF' }
+    ];
+
+    let appState = {
+      stars: 0,
+      learnedIds: [],
+      isMuted: false,
+      currentMode: 'home',
+      selectedCategory: 'all',
+      searchQuery: '',
+      flashcardIndex: 0,
+      settings: { ...DEFAULT_SETTINGS }
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          appState.stars = Number(saved.stars) || 0;
+          appState.learnedIds = Array.isArray(saved.learnedIds) ? saved.learnedIds : [];
+          appState.isMuted = Boolean(saved.isMuted);
+          if (saved.settings && typeof saved.settings === 'object') {
+            appState.settings = { ...DEFAULT_SETTINGS, ...saved.settings };
+          }
+        }
+      } catch (e) {
+        console.warn('Gagal memuat progres:', e);
+      }
+      applySettingsToUI();
+      updateProgressUI();
+      updateMuteUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          stars: appState.stars,
+          learnedIds: appState.learnedIds,
+          isMuted: appState.isMuted,
+          settings: appState.settings
+        }));
+      } catch (e) {
+        console.warn('Gagal menyimpan progres:', e);
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function applySettingsToUI() {
+      const s = appState.settings;
+      const cleanName = (s.appName || DEFAULT_SETTINGS.appName).trim() || DEFAULT_SETTINGS.appName;
+      const cleanSubtitle = (s.appSubtitle || DEFAULT_SETTINGS.appSubtitle).trim() || DEFAULT_SETTINGS.appSubtitle;
+
+      document.title = `${cleanName} - ${cleanSubtitle}`;
+
+      const titleEl = document.getElementById('header-app-title');
+      if (titleEl) {
+        const parts = cleanName.split(' ');
+        if (parts.length > 1) {
+          const lastWord = parts.pop();
+          titleEl.innerHTML = `${escapeHTML(parts.join(' '))} <span class="text-coralOrange">${escapeHTML(lastWord)}</span>`;
+        } else {
+          titleEl.textContent = cleanName;
+        }
+      }
+
+      const subtitleEl = document.getElementById('header-app-subtitle');
+      if (subtitleEl) {
+        subtitleEl.textContent = cleanSubtitle;
+      }
+
+      const footerEl = document.getElementById('footer-text');
+      if (footerEl) {
+        footerEl.textContent = `✨ ${cleanName} • ${cleanSubtitle} ✨`;
+      }
+
+      // Sapaan nama anak
+      const greetingEl = document.getElementById('header-kid-greeting');
+      const homeGreetingEl = document.getElementById('home-greeting-title');
+      const kid = (s.kidName || '').trim();
+      if (greetingEl) {
+        if (kid) {
+          greetingEl.textContent = `👋 Halo, ${kid}!`;
+          greetingEl.classList.remove('hidden');
+        } else {
+          greetingEl.classList.add('hidden');
+        }
+      }
+      if (homeGreetingEl) {
+        homeGreetingEl.textContent = kid ? `Halo, ${kid}! 👋` : 'Halo, Penjelajah Cilik! 👋';
+      }
+
+      // Maskot logo di header
+      const mascotObj = MASCOT_OPTIONS.find(m => m.id === s.mascot) || MASCOT_OPTIONS[0];
+      const logoBox = document.getElementById('header-logo-box');
+      if (logoBox) {
+        logoBox.className = `w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br ${mascotObj.bg} border-b-4 flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform shrink-0 text-2xl sm:text-3xl`;
+        logoBox.textContent = mascotObj.icon;
+      }
+
+      // Tema warna latar belakang
+      const themeObj = THEME_OPTIONS.find(t => t.id === s.theme) || THEME_OPTIONS[0];
+      const bodyEl = document.getElementById('app-body');
+      if (bodyEl) {
+        bodyEl.style.backgroundColor = themeObj.bgColor;
+      }
+    }
+
+    function updateProgressUI() {
+      const totalWords = VOCAB_DATA.length;
+      const learnedCount = appState.learnedIds.length;
+      const unlockedStickers = STICKERS.filter(st => appState.stars >= st.stars).length;
+
+      const starEl = document.getElementById('star-count');
+      if (starEl) starEl.textContent = appState.stars;
+
+      const badgePill = document.getElementById('badge-count-pill');
+      if (badgePill) badgePill.textContent = `${unlockedStickers}/${STICKERS.length}`;
+
+      const learnedPill = document.getElementById('learned-count-pill');
+      if (learnedPill) learnedPill.textContent = `${learnedCount}/${totalWords} Kata`;
+
+      const learnedMobile = document.getElementById('learned-count-mobile');
+      if (learnedMobile) learnedMobile.textContent = `📚 ${learnedCount}/${totalWords} Dipelajari`;
+
+      // Update ringkasan pada halaman utama (kotak menu)
+      const homeLearnedText = document.getElementById('home-learned-text');
+      if (homeLearnedText) homeLearnedText.textContent = `${learnedCount} / ${totalWords} Kata`;
+
+      const homeLearnedBar = document.getElementById('home-learned-bar');
+      if (homeLearnedBar) {
+        const pct = Math.min(100, Math.round((learnedCount / totalWords) * 100));
+        homeLearnedBar.style.width = `${pct}%`;
+      }
+
+      const homeStarText = document.getElementById('home-star-text');
+      if (homeStarText) homeStarText.textContent = `⭐ ${appState.stars} Bintang`;
+
+      const homeStickerText = document.getElementById('home-sticker-text');
+      if (homeStickerText) homeStickerText.textContent = `🏆 ${unlockedStickers} / ${STICKERS.length} Stiker`;
+
+      const homeStickerPill = document.getElementById('home-sticker-pill');
+      if (homeStickerPill) homeStickerPill.textContent = `${unlockedStickers} / ${STICKERS.length} Terbuka`;
+    }
+
+    function markWordLearned(wordId, rewardStar = false) {
+      if (!wordId) return;
+      if (!appState.learnedIds.includes(wordId)) {
+        appState.learnedIds.push(wordId);
+        if (rewardStar) {
+          addStars(1, 'Kosakata Baru!');
+        } else {
+          saveProgress();
+          updateProgressUI();
+        }
+      }
+    }
+
+    function addStars(amount, reasonText) {
+      const prevUnlocked = STICKERS.filter(s => appState.stars >= s.stars).length;
+      appState.stars += amount;
+      saveProgress();
+      updateProgressUI();
+
+      const kid = (appState.settings.kidName || '').trim();
+      const prefix = kid ? `Hebat ${kid}! ` : '';
+      showToast(`+${amount} ⭐ ${prefix}${reasonText || 'Hebat Sekali!'}`, 'bg-sunYellow text-slate-900 border-amber-500');
+
+      const newUnlocked = STICKERS.filter(s => appState.stars >= s.stars).length;
+      if (newUnlocked > prevUnlocked) {
+        const latestSticker = STICKERS[newUnlocked - 1];
+        setTimeout(() => {
+          playFanfareSound();
+          launchConfetti();
+          showToast(`🏆 Stiker Baru Terbuka: ${latestSticker.icon} ${latestSticker.title}!`, 'bg-softPurple text-white border-purple-900');
+        }, 650);
+      }
+    }
+
+    function showToast(message, colorClasses = 'bg-oceanBlue text-white border-blue-700') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = `animate-pop px-5 py-2.5 rounded-2xl border-b-4 font-display font-bold text-sm sm:text-base shadow-xl text-center ${colorClasses}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 5. WEB AUDIO API SYNTHESIZER (EFEK SUARA CERIA TANPA FILE EKSTERNAL)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playClickSound() {
+      if (appState.isMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(760, ctx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    function playSuccessSound() {
+      if (appState.isMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 - E5 - G5 - C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const start = ctx.currentTime + idx * 0.08;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.18, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    function playWrongSound() {
+      if (appState.isMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(175, ctx.currentTime + 0.22);
+        gain.gain.setValueAtTime(0.13, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    function playFanfareSound() {
+      if (appState.isMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const melody = [523.25, 659.25, 783.99, 659.25, 783.99, 1046.5];
+        const times = [0, 0.1, 0.2, 0.34, 0.44, 0.56];
+        melody.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const t = ctx.currentTime + times[i];
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.2, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.34);
+        });
+      } catch (e) {}
+    }
+
+    function toggleMute() {
+      appState.isMuted = !appState.isMuted;
+      saveProgress();
+      updateMuteUI();
+      if (!appState.isMuted) {
+        playClickSound();
+        showToast('🔊 Efek Suara Aktif!', 'bg-mintGreen text-white border-emerald-700');
+      } else {
+        showToast('🔇 Efek Suara Dimatikan', 'bg-slate-600 text-white border-slate-800');
+      }
+    }
+
+    function updateMuteUI() {
+      const btn = document.getElementById('mute-btn');
+      if (btn) {
+        btn.textContent = appState.isMuted ? '🔇' : '🔊';
+      }
+      const sfxToggle = document.getElementById('set-sfx-toggle');
+      if (sfxToggle) {
+        sfxToggle.checked = !appState.isMuted;
+      }
+    }
+
+    // =========================================================================
+    // 6. TEXT-TO-SPEECH (PENGUCAPAN BAHASA INGGRIS EN-US)
+    // =========================================================================
+    let cachedVoices = [];
+
+    function refreshVoicesList() {
+      if (!('speechSynthesis' in window)) return;
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+      const select = document.getElementById('set-voice-select');
+      if (!select) return;
+
+      const enVoices = cachedVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      const currentVal = appState.settings.voiceURI || '';
+      select.innerHTML = `<option value="">Otomatis (Suara Bahasa Inggris Terbaik)</option>` +
+        enVoices.map(v => `<option value="${escapeHTML(v.voiceURI)}" ${v.voiceURI === currentVal ? 'selected' : ''}>${escapeHTML(v.name)} (${escapeHTML(v.lang)})</option>`).join('');
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = refreshVoicesList;
+    }
+
+    function speakText(text, speedMode = 'normal') {
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser tidak mendukung suara otomatis.', 'bg-amber-500 text-white border-amber-700');
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.pitch = 1.08;
+
+      const baseRate = Number(appState.settings.speechRate) || 1.0;
+      utterance.rate = speedMode === 'slow' ? 0.55 : baseRate;
+
+      const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+      let chosenVoice = null;
+      if (appState.settings.voiceURI) {
+        chosenVoice = voices.find(v => v.voiceURI === appState.settings.voiceURI);
+      }
+      if (!chosenVoice) {
+        chosenVoice =
+          voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural'))) ||
+          voices.find(v => v.lang === 'en-US') ||
+          voices.find(v => v.lang && v.lang.startsWith('en'));
+      }
+      if (chosenVoice) {
+        utterance.voice = chosenVoice;
+      }
+
+      const indicator = document.getElementById('speaking-indicator');
+      utterance.onstart = () => {
+        if (indicator) {
+          indicator.classList.remove('hidden');
+          indicator.classList.add('inline-flex');
+        }
+      };
+      utterance.onend = () => {
+        if (indicator) {
+          indicator.classList.add('hidden');
+          indicator.classList.remove('inline-flex');
+        }
+      };
+      utterance.onerror = () => {
+        if (indicator) {
+          indicator.classList.add('hidden');
+          indicator.classList.remove('inline-flex');
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // =========================================================================
+    // 7. NAVIGASI MODE & FILTER KATEGORI
+    // =========================================================================
+    const MODE_META = {
+      flashcards: { label: '🃏 Kartu Pintar', showCategories: true },
+      quiz: { label: '🎯 Tebak Gambar', showCategories: true },
+      spelling: { label: '🔤 Susun Huruf', showCategories: true },
+      memory: { label: '🧩 Cocokkan Kartu', showCategories: true },
+      settings: { label: '⚙️ Pengaturan Aplikasi', showCategories: false }
+    };
+
+    function switchMode(mode) {
+      playClickSound();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      appState.currentMode = mode;
+
+      // Tampilkan / sembunyikan halaman
+      const allViews = ['home', 'flashcards', 'quiz', 'spelling', 'memory', 'settings'];
+      allViews.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          if (v === mode) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+      });
+
+      const isHome = mode === 'home';
+      const headerHomeBtn = document.getElementById('header-home-btn');
+      const subpageBar = document.getElementById('subpage-back-bar');
+      const catBarSection = document.getElementById('category-bar-section');
+      const subpageBadge = document.getElementById('subpage-mode-badge');
+
+      if (headerHomeBtn) {
+        if (isHome) {
+          headerHomeBtn.classList.add('hidden');
+          headerHomeBtn.classList.remove('flex');
+        } else {
+          headerHomeBtn.classList.remove('hidden');
+          headerHomeBtn.classList.add('flex');
+        }
+      }
+
+      if (subpageBar) {
+        if (isHome) {
+          subpageBar.classList.add('hidden');
+        } else {
+          subpageBar.classList.remove('hidden');
+          if (subpageBadge && MODE_META[mode]) {
+            subpageBadge.textContent = MODE_META[mode].label;
+          }
+        }
+      }
+
+      if (catBarSection) {
+        if (!isHome && MODE_META[mode] && MODE_META[mode].showCategories) {
+          catBarSection.classList.remove('hidden');
+          renderCategoryBar();
+        } else {
+          catBarSection.classList.add('hidden');
+        }
+      }
+
+      if (mode === 'home') updateProgressUI();
+      if (mode === 'flashcards') renderFlashcardView(false);
+      if (mode === 'quiz') initQuiz();
+      if (mode === 'spelling') initSpelling();
+      if (mode === 'memory') initMemoryGame();
+      if (mode === 'settings') renderSettingsView();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getFilteredVocab() {
+      let list = VOCAB_DATA;
+      if (appState.selectedCategory !== 'all') {
+        list = list.filter(item => item.category === appState.selectedCategory);
+      }
+      const q = (appState.searchQuery || '').trim().toLowerCase();
+      if (q) {
+        list = list.filter(item =>
+          item.word.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.phonetic.toLowerCase().includes(q)
+        );
+      }
+      return list;
+    }
+
+    function renderCategoryBar() {
+      const bar = document.getElementById('category-bar');
+      if (!bar) return;
+
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === 'all'
+          ? VOCAB_DATA.length
+          : VOCAB_DATA.filter(v => v.category === cat.id).length;
+        const isActive = appState.selectedCategory === cat.id;
+        const activeClasses = isActive
+          ? `${cat.color} text-white border-b-4 scale-105 shadow-md`
+          : 'bg-white hover:bg-sky-50 text-slate-700 border-2 border-b-4 border-sky-200';
+
+        return `
+          <button
+            type="button"
+            data-action="selectCategory"
+            data-arg="${cat.id}"
+            class="btn-bounce shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm transition-all ${activeClasses}"
+          >
+            <span>${cat.icon}</span>
+            <span>${cat.name}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[11px] ${isActive ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-500'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      playClickSound();
+      appState.selectedCategory = catId;
+      appState.flashcardIndex = 0;
+      renderCategoryBar();
+
+      if (appState.currentMode === 'flashcards') renderFlashcardView(true);
+      if (appState.currentMode === 'quiz') initQuiz();
+      if (appState.currentMode === 'spelling') initSpelling();
+      if (appState.currentMode === 'memory') initMemoryGame();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val || '';
+      appState.flashcardIndex = 0;
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) {
+        if (appState.searchQuery.trim().length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+      }
+      renderFlashcardView(false);
+    }
+
+    function clearSearch() {
+      playClickSound();
+      appState.searchQuery = '';
+      appState.flashcardIndex = 0;
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      renderFlashcardView(false);
+    }
+
+    // =========================================================================
+    // 8. MODE 1: KARTU PINTAR (FLASHCARDS)
+    // =========================================================================
+    function renderFlashcardView(shouldAutoSpeak = false) {
+      const list = getFilteredVocab();
+      const featuredCard = document.getElementById('fc-featured-card');
+      const emptyState = document.getElementById('fc-empty-state');
+      const gridHeader = document.getElementById('fc-grid-header');
+      const grid = document.getElementById('fc-grid');
+
+      if (!list.length) {
+        if (featuredCard) featuredCard.classList.add('hidden');
+        if (gridHeader) gridHeader.classList.add('hidden');
+        if (grid) grid.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+
+      if (featuredCard) featuredCard.classList.remove('hidden');
+      if (gridHeader) gridHeader.classList.remove('hidden');
+      if (emptyState) emptyState.classList.add('hidden');
+
+      if (appState.flashcardIndex >= list.length || appState.flashcardIndex < 0) {
+        appState.flashcardIndex = 0;
+      }
+
+      const item = list[appState.flashcardIndex];
+      const catInfo = CATEGORIES.find(c => c.id === item.category) || CATEGORIES[0];
+      const isLearned = appState.learnedIds.includes(item.id);
+
+      document.getElementById('fc-svg-container').innerHTML = buildVocabSVG(item.id);
+      document.getElementById('fc-category-badge').textContent = `${catInfo.icon} ${catInfo.name}`;
+      document.getElementById('fc-word-en').textContent = item.word;
+
+      const phoneticEl = document.getElementById('fc-phonetic');
+      if (phoneticEl) {
+        phoneticEl.textContent = item.phonetic;
+        if (appState.settings.showPhonetic) {
+          phoneticEl.classList.remove('hidden');
+        } else {
+          phoneticEl.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('fc-word-id').textContent = item.meaning;
+      document.getElementById('fc-sentence-en').textContent = `"${item.sentence}"`;
+      document.getElementById('fc-sentence-id').textContent = `(${item.sentenceId})`;
+      document.getElementById('fc-counter').textContent = `${appState.flashcardIndex + 1} / ${list.length}`;
+
+      const learnedBadge = document.getElementById('fc-learned-badge');
+      if (learnedBadge) {
+        if (isLearned) {
+          learnedBadge.classList.remove('hidden');
+        } else {
+          learnedBadge.classList.add('hidden');
+        }
+      }
+
+      // Render Grid Daftar Kartu
+      const gridTitle = document.getElementById('fc-grid-title');
+      if (gridTitle) {
+        gridTitle.textContent = `Daftar Kosakata (${list.length} Kata):`;
+      }
+
+      if (grid) {
+        grid.innerHTML = list.map((card, idx) => {
+          const selected = idx === appState.flashcardIndex;
+          const cardLearned = appState.learnedIds.includes(card.id);
+          return `
+            <button
+              type="button"
+              data-action="selectFlashcardItem"
+              data-arg="${idx}"
+              class="btn-bounce relative bg-white rounded-2xl p-3 text-center flex flex-col items-center justify-between transition-all ${
+                selected
+                  ? 'border-4 border-oceanBlue ring-4 ring-sky-200 shadow-lg scale-[1.02]'
+                  : 'border-2 border-b-4 border-sky-200 hover:border-oceanBlue shadow-sm'
+              }"
+            >
+              ${cardLearned ? '<span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-emerald-500 text-white text-[11px] font-extrabold flex items-center justify-center">✓</span>' : ''}
+              <div class="w-20 h-20 sm:w-24 sm:h-24 mb-2 flex items-center justify-center">
+                ${buildVocabSVG(card.id)}
+              </div>
+              <p class="font-display font-bold text-sm sm:text-base text-slate-800 leading-tight">${escapeHTML(card.word)}</p>
+              <p class="text-xs font-bold text-slate-500 mt-0.5">${escapeHTML(card.meaning)}</p>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (shouldAutoSpeak && appState.settings.autoSpeak) {
+        speakText(item.word, 'normal');
+      }
+    }
+
+    function selectFlashcardItem(idxStr) {
+      playClickSound();
+      const idx = Number(idxStr) || 0;
+      appState.flashcardIndex = idx;
+      const list = getFilteredVocab();
+      const item = list[idx];
+      if (item) {
+        markWordLearned(item.id, true);
+        renderFlashcardView(false);
+        speakText(item.word, 'normal');
+      }
+    }
+
+    function prevFlashcard() {
+      playClickSound();
+      const list = getFilteredVocab();
+      if (!list.length) return;
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + list.length) % list.length;
+      const item = list[appState.flashcardIndex];
+      markWordLearned(item.id, true);
+      renderFlashcardView(true);
+    }
+
+    function nextFlashcard() {
+      playClickSound();
+      const list = getFilteredVocab();
+      if (!list.length) return;
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % list.length;
+      const item = list[appState.flashcardIndex];
+      markWordLearned(item.id, true);
+      renderFlashcardView(true);
+    }
+
+    function shuffleFlashcard() {
+      playClickSound();
+      const list = getFilteredVocab();
+      if (!list.length) return;
+      let nextIdx = Math.floor(Math.random() * list.length);
+      if (list.length > 1 && nextIdx === appState.flashcardIndex) {
+        nextIdx = (nextIdx + 1) % list.length;
+      }
+      appState.flashcardIndex = nextIdx;
+      const item = list[appState.flashcardIndex];
+      markWordLearned(item.id, true);
+      renderFlashcardView(true);
+    }
+
+    function speakCurrentWord(speedMode = 'normal') {
+      playClickSound();
+      const list = getFilteredVocab();
+      const item = list[appState.flashcardIndex];
+      if (item) {
+        markWordLearned(item.id, true);
+        renderFlashcardView(false);
+        speakText(item.word, speedMode);
+      }
+    }
+
+    function speakCurrentSentence() {
+      playClickSound();
+      const list = getFilteredVocab();
+      const item = list[appState.flashcardIndex];
+      if (item) {
+        speakText(item.sentence, 'normal');
+      }
+    }
+
+    // =========================================================================
+    // 9. MODE 2: TEBAK GAMBAR (PICTURE QUIZ)
+    // =========================================================================
+    let quizState = {
+      targetWord: null,
+      options: [],
+      questionNumber: 1,
+      score: 0,
+      streak: 0,
+      locked: false
+    };
+
+    function getCategoryWordPool() {
+      if (appState.selectedCategory === 'all') return [...VOCAB_DATA];
+      const filtered = VOCAB_DATA.filter(v => v.category === appState.selectedCategory);
+      return filtered.length >= 4 ? filtered : [...VOCAB_DATA];
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initQuiz(resetStats = true) {
+      if (resetStats) {
+        quizState.questionNumber = 1;
+        quizState.score = 0;
+        quizState.streak = 0;
+      }
+      nextQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      quizState.locked = false;
+      const pool = getCategoryWordPool();
+      const shuffled = shuffleArray(pool);
+      const target = shuffled[0];
+      const distractors = shuffled.slice(1, 4);
+      const options = shuffleArray([target, ...distractors]);
+
+      quizState.targetWord = target;
+      quizState.options = options;
+
+      document.getElementById('quiz-streak').textContent = `${quizState.streak}x`;
+      document.getElementById('quiz-q-num').textContent = quizState.questionNumber;
+      document.getElementById('quiz-score').textContent = quizState.score;
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      if (feedbackEl) feedbackEl.innerHTML = '';
+
+      const optionsEl = document.getElementById('quiz-options');
+      if (optionsEl) {
+        optionsEl.innerHTML = options.map((opt, idx) => `
+          <button
+            type="button"
+            data-action="submitQuizAnswer"
+            data-arg="${idx}"
+            id="quiz-opt-${idx}"
+            class="btn-bounce bg-sky-50 hover:bg-sky-100 border-4 border-b-8 border-sky-200 hover:border-oceanBlue rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-center transition-all shadow-sm"
+          >
+            <div class="w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center">
+              ${buildVocabSVG(opt.id)}
+            </div>
+            ${appState.settings.showQuizHint ? `<span class="mt-2 px-3 py-0.5 rounded-full bg-white text-slate-600 font-extrabold text-xs border border-sky-200">${escapeHTML(opt.meaning)}</span>` : ''}
+          </button>
+        `).join('');
+      }
+
+      setTimeout(() => {
+        speakText(target.word, 'normal');
+      }, 250);
+    }
+
+    function playQuizAudio(speedMode = 'normal') {
+      playClickSound();
+      if (quizState.targetWord) {
+        speakText(quizState.targetWord.word, speedMode);
+      }
+    }
+
+    function submitQuizAnswer(idxStr) {
+      if (quizState.locked) return;
+      const idx = Number(idxStr);
+      const chosen = quizState.options[idx];
+      const target = quizState.targetWord;
+      if (!chosen || !target) return;
+
+      const btn = document.getElementById(`quiz-opt-${idx}`);
+      const feedbackEl = document.getElementById('quiz-feedback');
+
+      if (chosen.id === target.id) {
+        quizState.locked = true;
+        quizState.score += 1;
+        quizState.streak += 1;
+        playSuccessSound();
+        markWordLearned(target.id, false);
+
+        if (btn) {
+          btn.className = 'bg-emerald-100 border-4 border-b-8 border-emerald-500 rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-center scale-105 shadow-lg';
+        }
+
+        const bonus = quizState.streak % 3 === 0 ? 3 : 2;
+        addStars(bonus, quizState.streak % 3 === 0 ? `Beruntun ${quizState.streak}x!` : 'Jawaban Benar!');
+        if (quizState.streak % 3 === 0) launchConfetti();
+
+        if (feedbackEl) {
+          feedbackEl.innerHTML = `
+            <div class="animate-pop px-5 py-2.5 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-800 font-display font-bold text-base sm:text-lg">
+              🎉 Benar! Ini adalah <span class="underline">${escapeHTML(target.word)}</span> (${escapeHTML(target.meaning)})!
+            </div>
+          `;
+        }
+
+        document.getElementById('quiz-streak').textContent = `${quizState.streak}x`;
+        document.getElementById('quiz-score').textContent = quizState.score;
+
+        setTimeout(() => {
+          quizState.questionNumber += 1;
+          nextQuizQuestion();
+        }, 1450);
+      } else {
+        quizState.streak = 0;
+        document.getElementById('quiz-streak').textContent = '0x';
+        playWrongSound();
+        if (btn) {
+          btn.classList.add('animate-shake', 'border-rose-400', 'bg-rose-50');
+          setTimeout(() => btn.classList.remove('animate-shake'), 450);
+        }
+        if (feedbackEl) {
+          feedbackEl.innerHTML = `
+            <div class="animate-pop px-4 py-2 rounded-2xl bg-rose-100 border-2 border-rose-300 text-rose-700 font-display font-bold text-sm sm:text-base">
+              🤔 Belum tepat, itu <span class="underline">${escapeHTML(chosen.word)}</span> (${escapeHTML(chosen.meaning)}). Coba lagi ya!
+            </div>
+          `;
+        }
+        setTimeout(() => speakText(target.word, 'slow'), 450);
+      }
+    }
+
+    // =========================================================================
+    // 10. MODE 3: SUSUN HURUF (SPELLING BUILDER)
+    // =========================================================================
+    let spellState = {
+      targetWord: null,
+      lettersOnly: [],
+      placedIndices: [], // Array sepanjang lettersOnly.length berisi indeks pool atau null
+      poolTiles: [],     // Array objek { char, used }
+      solved: false
+    };
+
+    function initSpelling() {
+      nextSpellingWord();
+    }
+
+    function nextSpellingWord() {
+      const pool = getCategoryWordPool();
+      let candidate = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && spellState.targetWord && candidate.id === spellState.targetWord.id) {
+        const idx = pool.findIndex(w => w.id === candidate.id);
+        candidate = pool[(idx + 1) % pool.length];
+      }
+
+      spellState.targetWord = candidate;
+      spellState.solved = false;
+
+      const rawUpper = candidate.word.toUpperCase();
+      const chars = rawUpper.split('');
+      spellState.lettersOnly = chars;
+      spellState.placedIndices = chars.map(ch => (ch === ' ' ? 'SPACE' : null));
+
+      const playableChars = chars.filter(ch => ch !== ' ');
+      const scrambled = shuffleArray(playableChars);
+      spellState.poolTiles = scrambled.map(ch => ({ char: ch, used: false }));
+
+      document.getElementById('spell-svg').innerHTML = buildVocabSVG(candidate.id);
+      document.getElementById('spell-meaning').textContent = candidate.meaning;
+
+      const letterCount = playableChars.length;
+      const wordCount = candidate.word.trim().split(/\s+/).length;
+      document.getElementById('spell-word-hint-info').textContent =
+        wordCount > 1 ? `${wordCount} kata • ${letterCount} huruf` : `${letterCount} huruf`;
+
+      renderSpellingBoard();
+      setTimeout(() => speakText(candidate.word, 'normal'), 250);
+    }
+
+    function renderSpellingBoard() {
+      const slotsEl = document.getElementById('spell-slots');
+      const lettersEl = document.getElementById('spell-letters');
+      if (!slotsEl || !lettersEl) return;
+
+      slotsEl.innerHTML = spellState.placedIndices.map((poolIdx, slotIdx) => {
+        if (poolIdx === 'SPACE') {
+          return `<div class="w-4 sm:w-6"></div>`;
+        }
+        const filled = poolIdx !== null;
+        const char = filled ? spellState.poolTiles[poolIdx].char : '';
+        return `
+          <button
+            type="button"
+            data-action="removeSpellingSlot"
+            data-arg="${slotIdx}"
+            class="btn-bounce w-11 h-12 sm:w-14 sm:h-14 rounded-2xl font-display font-bold text-2xl sm:text-3xl flex items-center justify-center transition-all ${
+              filled
+                ? 'bg-emerald-500 text-white border-b-4 border-emerald-700 shadow-md'
+                : 'bg-sky-50 text-slate-400 border-2 border-dashed border-sky-300'
+            }"
+          >
+            ${escapeHTML(char)}
+          </button>
+        `;
+      }).join('');
+
+      const tileColors = [
+        'bg-sunYellow border-amber-500 text-slate-900',
+        'bg-sky-400 border-blue-600 text-white',
+        'bg-coralOrange border-rose-700 text-white',
+        'bg-softPurple border-purple-800 text-white',
+        'bg-mintGreen border-emerald-700 text-white'
+      ];
+
+      lettersEl.innerHTML = spellState.poolTiles.map((tile, poolIdx) => {
+        const colorCls = tileColors[poolIdx % tileColors.length];
+        if (tile.used) {
+          return `
+            <div class="w-11 h-12 sm:w-13 sm:h-13 rounded-2xl bg-slate-200/70 border-2 border-slate-200"></div>
+          `;
+        }
+        return `
+          <button
+            type="button"
+            data-action="pickSpellingTile"
+            data-arg="${poolIdx}"
+            class="btn-bounce w-11 h-12 sm:w-13 sm:h-13 rounded-2xl border-b-4 font-display font-bold text-xl sm:text-2xl flex items-center justify-center shadow-sm ${colorCls}"
+          >
+            ${escapeHTML(tile.char)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickSpellingTile(poolIdxStr) {
+      if (spellState.solved) return;
+      const poolIdx = Number(poolIdxStr);
+      const tile = spellState.poolTiles[poolIdx];
+      if (!tile || tile.used) return;
+
+      const emptySlot = spellState.placedIndices.findIndex(v => v === null);
+      if (emptySlot === -1) return;
+
+      playClickSound();
+      tile.used = true;
+      spellState.placedIndices[emptySlot] = poolIdx;
+      renderSpellingBoard();
+      checkSpellingCompletion();
+    }
+
+    function removeSpellingSlot(slotIdxStr) {
+      if (spellState.solved) return;
+      const slotIdx = Number(slotIdxStr);
+      const poolIdx = spellState.placedIndices[slotIdx];
+      if (poolIdx === null || poolIdx === 'SPACE' || poolIdx === undefined) return;
+
+      playClickSound();
+      spellState.poolTiles[poolIdx].used = false;
+      spellState.placedIndices[slotIdx] = null;
+      renderSpellingBoard();
+    }
+
+    function clearSpellingInput() {
+      if (spellState.solved) return;
+      playClickSound();
+      spellState.poolTiles.forEach(t => { t.used = false; });
+      spellState.placedIndices = spellState.lettersOnly.map(ch => (ch === ' ' ? 'SPACE' : null));
+      renderSpellingBoard();
+    }
+
+    function giveSpellingHint() {
+      if (spellState.solved) return;
+      const targetChars = spellState.lettersOnly;
+
+      // Cari slot pertama yang kosong atau hurufnya belum tepat
+      let targetSlot = -1;
+      for (let i = 0; i < targetChars.length; i++) {
+        if (targetChars[i] === ' ') continue;
+        const pIdx = spellState.placedIndices[i];
+        if (pIdx === null || spellState.poolTiles[pIdx].char !== targetChars[i]) {
+          targetSlot = i;
+          break;
+        }
+      }
+      if (targetSlot === -1) return;
+
+      playClickSound();
+      // Kembalikan huruf yang salah di slot target jika ada
+      const existingPoolIdx = spellState.placedIndices[targetSlot];
+      if (existingPoolIdx !== null && existingPoolIdx !== 'SPACE') {
+        spellState.poolTiles[existingPoolIdx].used = false;
+        spellState.placedIndices[targetSlot] = null;
+      }
+
+      const neededChar = targetChars[targetSlot];
+      // Cari ubin yang belum terpakai dengan huruf yang sesuai
+      let matchingPoolIdx = spellState.poolTiles.findIndex(t => !t.used && t.char === neededChar);
+      if (matchingPoolIdx === -1) {
+        // Jika huruf tersebut terpasang di slot lain yang salah, lepaskan dulu
+        const wrongSlot = spellState.placedIndices.findIndex((pIdx, sIdx) =>
+          pIdx !== null && pIdx !== 'SPACE' && spellState.poolTiles[pIdx].char === neededChar && targetChars[sIdx] !== neededChar
+        );
+        if (wrongSlot !== -1) {
+          matchingPoolIdx = spellState.placedIndices[wrongSlot];
+          spellState.poolTiles[matchingPoolIdx].used = false;
+          spellState.placedIndices[wrongSlot] = null;
+        }
+      }
+
+      if (matchingPoolIdx !== -1) {
+        spellState.poolTiles[matchingPoolIdx].used = true;
+        spellState.placedIndices[targetSlot] = matchingPoolIdx;
+        renderSpellingBoard();
+        checkSpellingCompletion();
+      }
+    }
+
+    function checkSpellingCompletion() {
+      if (spellState.placedIndices.some(v => v === null)) return;
+
+      const formed = spellState.placedIndices.map(v => (v === 'SPACE' ? ' ' : spellState.poolTiles[v].char)).join('');
+      const expected = spellState.lettersOnly.join('');
+
+      if (formed === expected) {
+        spellState.solved = true;
+        playSuccessSound();
+        launchConfetti();
+        markWordLearned(spellState.targetWord.id, false);
+        addStars(3, `Berhasil Mengeja "${spellState.targetWord.word}"!`);
+        speakText(spellState.targetWord.word, 'normal');
+
+        setTimeout(() => {
+          nextSpellingWord();
+        }, 1700);
+      } else {
+        playWrongSound();
+        const slotsEl = document.getElementById('spell-slots');
+        if (slotsEl) {
+          slotsEl.classList.add('animate-shake');
+          setTimeout(() => slotsEl.classList.remove('animate-shake'), 450);
+        }
+        showToast('🤔 Urutan huruf belum pas, coba cek lagi!', 'bg-rose-500 text-white border-rose-700');
+      }
+    }
+
+    function speakSpellingWord(speedMode = 'normal') {
+      playClickSound();
+      if (spellState.targetWord) {
+        speakText(spellState.targetWord.word, speedMode);
+      }
+    }
+
+    // =========================================================================
+    // 11. MODE 4: COCOKKAN KARTU (MEMORY MATCH)
+    // =========================================================================
+    let memoryState = {
+      cards: [],
+      flippedIndices: [],
+      matchedPairIds: [],
+      moves: 0,
+      totalPairs: 6,
+      lockBoard: false
+    };
+
+    function initMemoryGame() {
+      const pairCount = Number(appState.settings.memoryPairs) || 6;
+      const pool = getCategoryWordPool();
+      const selectedWords = shuffleArray(pool).slice(0, pairCount);
+
+      memoryState.totalPairs = selectedWords.length;
+      memoryState.flippedIndices = [];
+      memoryState.matchedPairIds = [];
+      memoryState.moves = 0;
+      memoryState.lockBoard = false;
+
+      const deck = [];
+      selectedWords.forEach(item => {
+        deck.push({ pairId: item.id, type: 'image', word: item.word, meaning: item.meaning });
+        deck.push({ pairId: item.id, type: 'text', word: item.word, meaning: item.meaning });
+      });
+
+      memoryState.cards = shuffleArray(deck);
+      renderMemoryBoard();
+    }
+
+    function renderMemoryBoard() {
+      document.getElementById('mem-moves').textContent = memoryState.moves;
+      document.getElementById('mem-matches').textContent = `${memoryState.matchedPairIds.length} / ${memoryState.totalPairs}`;
+
+      const grid = document.getElementById('memory-grid');
+      if (!grid) return;
+
+      grid.innerHTML = memoryState.cards.map((card, idx) => {
+        const isMatched = memoryState.matchedPairIds.includes(card.pairId);
+        const isFlipped = isMatched || memoryState.flippedIndices.includes(idx);
+
+        return `
+          <div class="perspective-1000 h-28 sm:h-36">
+            <button
+              type="button"
+              data-action="flipMemoryCard"
+              data-arg="${idx}"
+              class="w-full h-full relative transform-style-3d cursor-pointer focus:outline-none ${isFlipped ? 'rotate-y-180' : ''}"
+            >
+              <!-- Sisi Belakang (Tertutup) -->
+              <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-oceanBlue to-blue-600 border-b-4 border-blue-800 flex items-center justify-center shadow-md">
+                <span class="text-3xl sm:text-4xl text-white/90 font-display font-bold">❓</span>
+              </div>
+
+              <!-- Sisi Depan (Terbuka) -->
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl p-2.5 flex flex-col items-center justify-center shadow-md ${
+                isMatched
+                  ? 'bg-emerald-100 border-4 border-emerald-500'
+                  : 'bg-white border-4 border-amber-300'
+              }">
+                ${
+                  card.type === 'image'
+                    ? `<div class="w-16 h-16 sm:w-22 sm:h-22 flex items-center justify-center">${buildVocabSVG(card.pairId)}</div>`
+                    : `<span class="font-display font-bold text-base sm:text-xl text-slate-800 text-center leading-tight">${escapeHTML(card.word)}</span>
+                       <span class="text-[11px] font-bold text-slate-400 mt-1">${escapeHTML(card.meaning)}</span>`
+                }
+              </div>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function flipMemoryCard(idxStr) {
+      if (memoryState.lockBoard) return;
+      const idx = Number(idxStr);
+      const card = memoryState.cards[idx];
+      if (!card) return;
+      if (memoryState.matchedPairIds.includes(card.pairId)) return;
+      if (memoryState.flippedIndices.includes(idx)) return;
+
+      playClickSound();
+      speakText(card.word, 'normal');
+      memoryState.flippedIndices.push(idx);
+      renderMemoryBoard();
+
+      if (memoryState.flippedIndices.length === 2) {
+        memoryState.moves += 1;
+        memoryState.lockBoard = true;
+
+        const [i1, i2] = memoryState.flippedIndices;
+        const c1 = memoryState.cards[i1];
+        const c2 = memoryState.cards[i2];
+
+        if (c1.pairId === c2.pairId) {
+          setTimeout(() => {
+            playSuccessSound();
+            memoryState.matchedPairIds.push(c1.pairId);
+            memoryState.flippedIndices = [];
+            memoryState.lockBoard = false;
+            markWordLearned(c1.pairId, false);
+            renderMemoryBoard();
+
+            if (memoryState.matchedPairIds.length === memoryState.totalPairs) {
+              playFanfareSound();
+              launchConfetti();
+              addStars(5, 'Semua Kartu Cocok!');
+            }
+          }, 420);
+        } else {
+          setTimeout(() => {
+            playWrongSound();
+            memoryState.flippedIndices = [];
+            memoryState.lockBoard = false;
+            renderMemoryBoard();
+          }, 850);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 12. MODE 5: PENGATURAN APLIKASI (SETTINGS)
+    // =========================================================================
+    let tempSettings = { ...DEFAULT_SETTINGS };
+
+    function renderSettingsView() {
+      tempSettings = { ...appState.settings };
+      refreshVoicesList();
+
+      document.getElementById('set-app-name').value = tempSettings.appName || DEFAULT_SETTINGS.appName;
+      document.getElementById('set-app-subtitle').value = tempSettings.appSubtitle || DEFAULT_SETTINGS.appSubtitle;
+      document.getElementById('set-kid-name').value = tempSettings.kidName || '';
+      document.getElementById('set-sfx-toggle').checked = !appState.isMuted;
+      document.getElementById('set-autospeak-toggle').checked = Boolean(tempSettings.autoSpeak);
+      document.getElementById('set-phonetic-toggle').checked = Boolean(tempSettings.showPhonetic);
+      document.getElementById('set-quiz-hint-toggle').checked = Boolean(tempSettings.showQuizHint);
+
+      renderSettingsSelectors();
+
+      // Statistik
+      const unlockedStickers = STICKERS.filter(st => appState.stars >= st.stars).length;
+      document.getElementById('set-stat-stars').textContent = appState.stars;
+      document.getElementById('set-stat-learned').textContent = `${appState.learnedIds.length}/${VOCAB_DATA.length}`;
+      document.getElementById('set-stat-stickers').textContent = `${unlockedStickers}/${STICKERS.length}`;
+
+      const resetArea = document.getElementById('settings-reset-progress-area');
+      if (resetArea) {
+        resetArea.innerHTML = `
+          <button type="button" data-action="askSettingsResetProgress" class="text-xs font-extrabold text-rose-500 hover:text-rose-700 underline">
+            Reset Bintang & Progres Belajar
+          </button>
+        `;
+      }
+    }
+
+    function renderSettingsSelectors() {
+      // Maskot
+      const mascotContainer = document.getElementById('set-mascot-options');
+      if (mascotContainer) {
+        mascotContainer.innerHTML = MASCOT_OPTIONS.map(m => {
+          const active = tempSettings.mascot === m.id;
+          return `
+            <button
+              type="button"
+              data-action="pickTempSetting"
+              data-arg="mascot:${m.id}"
+              class="btn-bounce p-2 rounded-2xl border-2 flex flex-col items-center justify-center transition-all ${
+                active ? 'bg-amber-100 border-amber-500 ring-2 ring-amber-300' : 'bg-slate-50 border-slate-200 hover:bg-amber-50'
+              }"
+            >
+              <span class="text-2xl">${m.icon}</span>
+              <span class="text-[10px] font-extrabold text-slate-700 mt-0.5">${m.label}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Kecepatan Bicara
+      const rates = [
+        { val: 0.75, label: 'Pelan (0.75x)' },
+        { val: 1.0, label: 'Normal (1.0x)' },
+        { val: 1.15, label: 'Cepat (1.15x)' }
+      ];
+      const rateContainer = document.getElementById('set-rate-options');
+      if (rateContainer) {
+        rateContainer.innerHTML = rates.map(r => {
+          const active = Number(tempSettings.speechRate) === r.val;
+          return `
+            <button
+              type="button"
+              data-action="pickTempSetting"
+              data-arg="speechRate:${r.val}"
+              class="btn-bounce py-2 px-2 rounded-2xl border-2 font-display font-bold text-xs transition-all ${
+                active ? 'bg-oceanBlue text-white border-blue-700' : 'bg-sky-50 text-slate-700 border-sky-200 hover:bg-sky-100'
+              }"
+            >
+              ${r.label}
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Tema Warna
+      const themeContainer = document.getElementById('set-theme-options');
+      if (themeContainer) {
+        themeContainer.innerHTML = THEME_OPTIONS.map(t => {
+          const active = tempSettings.theme === t.id;
+          return `
+            <button
+              type="button"
+              data-action="pickTempSetting"
+              data-arg="theme:${t.id}"
+              class="btn-bounce p-2 rounded-2xl border-2 flex flex-col items-center justify-center transition-all ${
+                active ? 'border-softPurple bg-purple-50 ring-2 ring-purple-200' : 'border-slate-200 bg-white'
+              }"
+            >
+              <span class="w-6 h-6 rounded-full border-2 ${t.swatch} mb-1"></span>
+              <span class="text-[11px] font-extrabold text-slate-700">${t.name}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Jumlah Pasang Kartu Memori
+      const pairs = [
+        { val: 4, label: '8 Kartu (4 Pasang)' },
+        { val: 6, label: '12 Kartu (6 Pasang)' },
+        { val: 8, label: '16 Kartu (8 Pasang)' }
+      ];
+      const memContainer = document.getElementById('set-memory-options');
+      if (memContainer) {
+        memContainer.innerHTML = pairs.map(p => {
+          const active = Number(tempSettings.memoryPairs) === p.val;
+          return `
+            <button
+              type="button"
+              data-action="pickTempSetting"
+              data-arg="memoryPairs:${p.val}"
+              class="btn-bounce py-2 px-2 rounded-2xl border-2 font-display font-bold text-xs transition-all ${
+                active ? 'bg-softPurple text-white border-purple-800' : 'bg-purple-50 text-slate-700 border-purple-200 hover:bg-purple-100'
+              }"
+            >
+              ${p.label}
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function pickTempSetting(pairStr) {
+      playClickSound();
+      const [key, rawVal] = pairStr.split(':');
+      if (key === 'speechRate' || key === 'memoryPairs') {
+        tempSettings[key] = Number(rawVal);
+      } else {
+        tempSettings[key] = rawVal;
+      }
+      renderSettingsSelectors();
+    }
+
+    function testSettingsVoice() {
+      playClickSound();
+      const voiceSelect = document.getElementById('set-voice-select');
+      const prevVoice = appState.settings.voiceURI;
+      const prevRate = appState.settings.speechRate;
+
+      appState.settings.voiceURI = voiceSelect ? voiceSelect.value : '';
+      appState.settings.speechRate = tempSettings.speechRate;
+
+      const kid = (document.getElementById('set-kid-name').value || '').trim();
+      const sample = kid ? `Hello ${kid}! Let's learn English together!` : `Hello! Let's learn English together!`;
+      speakText(sample, 'normal');
+
+      appState.settings.voiceURI = prevVoice;
+      appState.settings.speechRate = prevRate;
+    }
+
+    function saveSettingsFromForm() {
+      playSuccessSound();
+      const appNameVal = (document.getElementById('set-app-name').value || '').trim() || DEFAULT_SETTINGS.appName;
+      const appSubVal = (document.getElementById('set-app-subtitle').value || '').trim() || DEFAULT_SETTINGS.appSubtitle;
+      const kidNameVal = (document.getElementById('set-kid-name').value || '').trim();
+      const sfxEnabled = document.getElementById('set-sfx-toggle').checked;
+      const autoSpeakVal = document.getElementById('set-autospeak-toggle').checked;
+      const phoneticVal = document.getElementById('set-phonetic-toggle').checked;
+      const quizHintVal = document.getElementById('set-quiz-hint-toggle').checked;
+      const voiceVal = document.getElementById('set-voice-select').value;
+
+      appState.isMuted = !sfxEnabled;
+      appState.settings = {
+        ...tempSettings,
+        appName: appNameVal,
+        appSubtitle: appSubVal,
+        kidName: kidNameVal,
+        autoSpeak: autoSpeakVal,
+        showPhonetic: phoneticVal,
+        showQuizHint: quizHintVal,
+        voiceURI: voiceVal
+      };
+
+      saveProgress();
+      applySettingsToUI();
+      updateMuteUI();
+      updateProgressUI();
+      showToast('✅ Pengaturan berhasil disimpan!', 'bg-mintGreen text-white border-emerald-700');
+    }
+
+    function resetSettingsToDefault() {
+      playClickSound();
+      appState.settings = { ...DEFAULT_SETTINGS };
+      tempSettings = { ...DEFAULT_SETTINGS };
+      saveProgress();
+      applySettingsToUI();
+      renderSettingsView();
+      showToast('↩️ Pengaturan dikembalikan ke bawaan!', 'bg-oceanBlue text-white border-blue-700');
+    }
+
+    function askSettingsResetProgress() {
+      playClickSound();
+      const area = document.getElementById('settings-reset-progress-area');
+      if (!area) return;
+      area.innerHTML = `
+        <div class="inline-flex items-center gap-2 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl">
+          <span class="text-xs font-extrabold text-rose-700">Yakin hapus bintang & kata?</span>
+          <button type="button" data-action="confirmResetProgress" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold text-xs">Ya, Reset</button>
+          <button type="button" data-action="renderSettingsView" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs">Batal</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 13. MODAL KOLEKSI 12 STIKER & RESET PROGRES AMAN
+    // =========================================================================
+    function openStickerModal() {
+      playClickSound();
+      const modal = document.getElementById('sticker-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+
+      document.getElementById('modal-star-total').textContent =
+        `${appState.stars} Bintang • ${appState.learnedIds.length}/${VOCAB_DATA.length} Kata`;
+
+      const nextSticker = STICKERS.find(st => appState.stars < st.stars);
+      const hintEl = document.getElementById('next-sticker-hint');
+      if (hintEl) {
+        if (nextSticker) {
+          const diff = nextSticker.stars - appState.stars;
+          hintEl.innerHTML = `Butuh <span class="text-amber-600 font-extrabold">${diff} ⭐ lagi</span> untuk membuka:<br><span class="text-softPurple font-extrabold">${nextSticker.icon} ${nextSticker.title}</span>`;
+        } else {
+          hintEl.innerHTML = `<span class="text-emerald-600 font-extrabold">🎉 Luar Biasa! Semua 12 Stiker Terbuka!</span>`;
+        }
+      }
+
+      const grid = document.getElementById('sticker-grid');
+      if (grid) {
+        grid.innerHTML = STICKERS.map(st => {
+          const unlocked = appState.stars >= st.stars;
+          return `
+            <div class="rounded-2xl p-3.5 text-center border-2 flex flex-col items-center justify-between transition-all ${
+              unlocked
+                ? 'bg-gradient-to-b from-amber-50 to-yellow-100 border-amber-400 shadow-sm'
+                : 'bg-slate-100 border-slate-200 opacity-70'
+            }">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-1.5 ${
+                unlocked ? 'bg-white shadow-inner' : 'bg-slate-200 grayscale'
+              }">
+                ${unlocked ? st.icon : '🔒'}
+              </div>
+              <p class="font-display font-bold text-xs sm:text-sm text-slate-800 leading-tight">${escapeHTML(st.title)}</p>
+              <span class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+                unlocked ? 'bg-emerald-500 text-white' : 'bg-slate-300 text-slate-700'
+              }">
+                ${unlocked ? '✓ Terbuka' : `${st.stars} ⭐`}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const resetArea = document.getElementById('reset-confirm-area');
+      if (resetArea) {
+        resetArea.innerHTML = `
+          <button type="button" data-action="askResetProgress" class="text-xs sm:text-sm font-bold text-rose-500 hover:text-rose-700 underline">
+            Reset Semua Progres
+          </button>
+        `;
+      }
+    }
+
+    function closeStickerModal() {
+      playClickSound();
+      const modal = document.getElementById('sticker-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function askResetProgress() {
+      playClickSound();
+      const area = document.getElementById('reset-confirm-area');
+      if (!area) return;
+      area.innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold text-rose-700">Yakin reset semua bintang?</span>
+          <button type="button" data-action="confirmResetProgress" class="px-3 py-1 rounded-xl bg-rose-600 text-white font-bold text-xs">Ya, Reset</button>
+          <button type="button" data-action="openStickerModal" class="px-3 py-1 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">Batal</button>
+        </div>
+      `;
+    }
+
+    function confirmResetProgress() {
+      playWrongSound();
+      appState.stars = 0;
+      appState.learnedIds = [];
+      saveProgress();
+      updateProgressUI();
+
+      const modal = document.getElementById('sticker-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        openStickerModal();
+      }
+      if (appState.currentMode === 'settings') {
+        renderSettingsView();
+      }
+      if (appState.currentMode === 'flashcards') {
+        renderFlashcardView(false);
+      }
+      showToast('🔄 Progres belajar telah direset ke 0.', 'bg-slate-700 text-white border-slate-900');
+    }
+
+    // =========================================================================
+    // 14. ANIMASI KONFETI PERAYAAN (CANVAS RESPONSIF)
+    // =========================================================================
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#FFD93D', '#FF6B6B', '#6BCB77', '#4D96FF', '#9B72CF', '#F472B6'];
+      confettiParticles = [];
+
+      for (let i = 0; i < 85; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 120,
+          w: 8 + Math.random() * 7,
+          h: 6 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4.5,
+          angle: Math.random() * Math.PI * 2,
+          vAngle: (Math.random() - 0.5) * 0.18,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      function renderConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        confettiParticles = confettiParticles.filter(p => p.y < canvas.height + 30);
+        if (confettiParticles.length > 0) {
+          confettiAnimId = requestAnimationFrame(renderConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      renderConfetti();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas && confettiParticles.length > 0) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    // =========================================================================
+    // 15. EVENT DELEGATION & INISIALISASI GLOBAL
+    // =========================================================================
+    const ACTION_HANDLERS = {
+      switchMode,
+      selectCategory,
+      clearSearch,
+      shuffleFlashcard,
+      speakCurrentWord,
+      speakCurrentSentence,
+      prevFlashcard,
+      nextFlashcard,
+      selectFlashcardItem,
+      playQuizAudio,
+      submitQuizAnswer,
+      giveSpellingHint,
+      speakSpellingWord,
+      removeSpellingSlot,
+      pickSpellingTile,
+      clearSpellingInput,
+      nextSpellingWord,
+      initMemoryGame,
+      flipMemoryCard,
+      saveSettingsFromForm,
+      pickTempSetting,
+      testSettingsVoice,
+      resetSettingsToDefault,
+      askSettingsResetProgress,
+      renderSettingsView,
+      openStickerModal,
+      closeStickerModal,
+      askResetProgress,
+      confirmResetProgress,
+      toggleMute
+    };
+
+    // Ekspos ke window untuk keamanan penuh
+    Object.assign(window, ACTION_HANDLERS);
+
+    document.addEventListener('click', (event) => {
+      const actionTarget = event.target.closest('[data-action]');
+      if (!actionTarget) {
+        // Tutup modal stiker jika klik backdrop gelap di luar kartu modal
+        const stickerModal = document.getElementById('sticker-modal');
+        if (stickerModal && event.target === stickerModal) {
+          closeStickerModal();
+        }
+        return;
+      }
+
+      const actionName = actionTarget.getAttribute('data-action');
+      const actionArg = actionTarget.getAttribute('data-arg');
+      const fn = ACTION_HANDLERS[actionName];
+
+      if (typeof fn === 'function') {
+        fn(actionArg);
+      }
+    });
+
+    function initApp() {
+      loadProgress();
+      refreshVoicesList();
+
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          handleSearchInput(e.target.value);
+        });
+      }
+
+      // Mulai di halaman utama kotak-kotak menu
+      switchMode('home');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
